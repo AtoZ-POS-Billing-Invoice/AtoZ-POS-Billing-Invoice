@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AtoZ Digital Studio — POS Billing &amp; Invoice App</title>
+  <title>AtoZ Digital Studio — POS Billing, Khata, Expenses &amp; Customer QR</title>
   <meta name="theme-color" content="#0f2b62" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -45,7 +45,7 @@
     }
 
     body { padding: 10px 8px 64px; }
-    .wrap { max-width: 1180px; margin: 0 auto; width: 100%; }
+    .wrap { max-width: 1200px; margin: 0 auto; width: 100%; }
 
     /* ================= TOP BAR ================= */
     .topbar {
@@ -62,7 +62,7 @@
       width: 100%;
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 880px) {
       .topbar { flex-direction: row; align-items: center; justify-content: space-between; }
     }
 
@@ -77,7 +77,7 @@
       width: 100%;
     }
 
-    @media (min-width: 820px) { .top-actions { width: auto; } }
+    @media (min-width: 880px) { .top-actions { width: auto; } }
 
     .nav-bar {
       display: flex;
@@ -86,16 +86,17 @@
       border-radius: 11px;
       gap: 4px;
       flex: 1;
+      flex-wrap: wrap;
     }
 
     .nav-btn {
-      padding: 8px 12px;
+      padding: 8px 11px;
       border: none;
       border-radius: 8px;
       background: transparent;
       color: #e2e8f0;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       flex: 1;
@@ -334,23 +335,58 @@
     .btn-primary { background: var(--blue); color: #ffffff; }
     .btn-green { background: var(--green); color: #ffffff; }
     .btn-dark { background: var(--navy); color: #ffffff; }
+    .btn-amber { background: var(--amber); color: #ffffff; }
     .btn-outline { background: #ffffff; color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
     .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; width: auto; }
 
-    /* ================= STATS & HISTORY ================= */
+    /* ================= STATS & LEDGER ================= */
     .stats-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 18px; }
-    @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 
     .stat-card { background: var(--subtle); border: 1px solid var(--border-light); border-radius: 14px; padding: 14px; }
-    .stat-card span { font-size: 0.75rem; font-weight: 700; color: var(--muted); display: block; }
-    .stat-card strong { font-size: 1.25rem; font-weight: 800; color: var(--navy); display: block; margin-top: 2px; }
+    .stat-card span { font-size: 0.73rem; font-weight: 700; color: var(--muted); display: block; }
+    .stat-card strong { font-size: 1.2rem; font-weight: 800; color: var(--navy); display: block; margin-top: 2px; }
 
     .inv-row { border: 1px solid var(--border); background: var(--subtle); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
 
     .badge { font-size: 0.7rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; }
     .bg-paid { background: var(--green-soft); color: #065f46; }
     .bg-due { background: var(--amber-soft); color: #92400e; }
+    .bg-refund { background: var(--red-soft); color: var(--red); }
+
+    .refund-note {
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--red-soft);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    /* ================= EXPENSE QUICK CHIPS ================= */
+    .exp-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip-btn {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover { background: var(--blue-soft); border-color: var(--blue); }
 
     /* ================= RATE SETUP ROWS ================= */
     .srv-row {
@@ -370,19 +406,6 @@
       .srv-row { grid-template-columns: 1.5fr 1fr 0.8fr 0.8fr 0.8fr 0.8fr auto; }
     }
 
-    .code-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 12px;
-      border-radius: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.75rem;
-      overflow-x: auto;
-      white-space: pre;
-      max-height: 240px;
-      margin-top: 8px;
-    }
-
     /* ================= TOAST ================= */
     .toast {
       position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #ffffff;
@@ -392,7 +415,7 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* ================= MODAL / INVOICE PREVIEW ================= */
+    /* ================= MODAL ================= */
     .modal {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7);
       display: flex; align-items: flex-start; justify-content: center;
@@ -410,7 +433,7 @@
     .modal-footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 16px; }
     @media (min-width: 600px) { .modal-footer { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-    /* ================= PROFESSIONAL INVOICE DOC ================= */
+    /* ================= INVOICE DOC ================= */
     .inv-doc {
       background: #ffffff; padding: 20px; color: #0f172a; font-size: 13px; line-height: 1.5;
       border: 1px solid #e2e8f0; border-radius: 10px; width: 100%; overflow-x: auto;
@@ -459,8 +482,10 @@
       </div>
       <div class="top-actions">
         <nav class="nav-bar">
-          <button id="tab-pos" type="button" class="nav-btn active">🧾 New Bill</button>
-          <button id="tab-history" type="button" class="nav-btn">📒 Bills &amp; Khata</button>
+          <button id="tab-pos" type="button" class="nav-btn active">🧾 Bill</button>
+          <button id="tab-history" type="button" class="nav-btn">📒 Khata &amp; Refund</button>
+          <button id="tab-expenses" type="button" class="nav-btn">💸 Expenses</button>
+          <button id="tab-qr" type="button" class="nav-btn">📱 Customer QR</button>
           <button id="tab-rates" type="button" class="nav-btn">⚙️ Setup</button>
         </nav>
         <button id="btn-install-pwa" type="button" class="install-btn hidden">📲 Install App</button>
@@ -587,7 +612,6 @@
           <button type="button" class="pay-pill" data-pay="Unpaid / Khata">📒 Udhar</button>
         </div>
 
-        <!-- UPI BOX -->
         <div id="upi-qr-panel" class="upi-box hidden">
           <div id="pos-upi-text" style="font-size:0.88rem;font-weight:800;color:var(--navy);margin-bottom:6px;">UPI: zakir.t921@oksbi</div>
           <img id="pos-upi-img" src="" alt="UPI QR" style="max-width: 185px; width: 100%; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff;" />
@@ -605,22 +629,25 @@
     </main>
 
     <!-- ======================================================================
-         TAB 2: BILLS HISTORY
+         TAB 2: KHATA, CREDIT/DEBIT REPORT & POST-BILLING REFUND LOG
          ====================================================================== -->
     <section id="panel-history" class="hidden">
       <div class="stats-grid">
-        <div class="stat-card"><span>Today's Sales</span><strong id="st-today">₹0</strong></div>
-        <div class="stat-card"><span>Total Collected</span><strong id="st-paid" style="color: var(--green);">₹0</strong></div>
-        <div class="stat-card"><span>Pending Udhar</span><strong id="st-due" style="color: var(--amber);">₹0</strong></div>
-        <div class="stat-card"><span>Total Invoices</span><strong id="st-count">0</strong></div>
+        <div class="stat-card"><span>Gross Sales (Credit)</span><strong id="st-gross">₹0</strong></div>
+        <div class="stat-card"><span>Refunded After Bill (Debit)</span><strong id="st-refund" style="color: var(--red);">₹0</strong></div>
+        <div class="stat-card"><span>Net Collected</span><strong id="st-paid" style="color: var(--green);">₹0</strong></div>
+        <div class="stat-card"><span>Shop &amp; Self Expenses</span><strong id="st-exp" style="color: var(--amber);">₹0</strong></div>
+        <div class="stat-card"><span>Net Balance (In Hand)</span><strong id="st-net" style="color: var(--navy);">₹0</strong></div>
       </div>
 
       <div class="card">
         <div class="sec-title">
-          <span>Saved Invoices</span>
+          <span>Invoices, Khata &amp; Post-Billing Refunds</span>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input id="search-inv" class="input" type="text" placeholder="Search..." style="padding:6px 10px;font-size:0.8rem;width:140px;" />
-            <button id="btn-cloud-sync-now" type="button" class="btn btn-outline btn-sm">☁️ Sync</button>
+            <input id="search-inv" class="input" type="text" placeholder="Search name or INV..." style="padding:6px 10px;font-size:0.8rem;width:155px;" />
+            <button id="btn-export-json" type="button" class="btn btn-outline btn-sm">💾 Export JSON</button>
+            <button id="btn-import-json-trigger" type="button" class="btn btn-outline btn-sm">📂 Import JSON</button>
+            <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
             <button id="btn-export-csv" type="button" class="btn btn-outline btn-sm">⬇ CSV</button>
           </div>
         </div>
@@ -629,15 +656,107 @@
     </section>
 
     <!-- ======================================================================
-         TAB 3: SETUP (Shop Profile, Cloud Sync, Rates & Signature)
+         TAB 3: SHOP & SELF EXPENSES (Rent, Electricity, Paper, Ink, Machine)
+         ====================================================================== -->
+    <section id="panel-expenses" class="card hidden">
+      <div class="sec-title">
+        <span>Shop &amp; Self Expenses</span>
+        <span style="font-size:0.74rem;color:var(--muted);">Tap category button or enter custom expense</span>
+      </div>
+
+      <div class="exp-chips">
+        <button type="button" class="chip-btn" data-exp-cat="Shop Rent">🏢 Shop Rent</button>
+        <button type="button" class="chip-btn" data-exp-cat="Electricity Bill">⚡ Electricity Bill</button>
+        <button type="button" class="chip-btn" data-exp-cat="Paper Stock">📄 Paper Stock</button>
+        <button type="button" class="chip-btn" data-exp-cat="Ink &amp; Toner">🖨️ Ink &amp; Toner</button>
+        <button type="button" class="chip-btn" data-exp-cat="Machine Service">🔧 Machine Service</button>
+        <button type="button" class="chip-btn" data-exp-cat="Self / Personal">🙋 Self / Personal</button>
+      </div>
+
+      <div class="row3" style="margin-bottom: 12px;">
+        <div class="field">
+          <label for="exp-category">Expense Type</label>
+          <select id="exp-category" class="select">
+            <option value="Shop Rent">Shop Rent</option>
+            <option value="Electricity Bill">Electricity Bill</option>
+            <option value="Paper Stock">Paper Stock</option>
+            <option value="Ink & Toner">Ink & Toner</option>
+            <option value="Machine Service">Machine Service</option>
+            <option value="Self / Personal">Self / Personal</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="exp-amount">Amount (₹)</label>
+          <input id="exp-amount" class="input" type="number" min="0" step="0.5" placeholder="0" />
+        </div>
+        <div class="field">
+          <label for="exp-mode">Paid Via</label>
+          <select id="exp-mode" class="select">
+            <option value="Cash">Cash</option>
+            <option value="Online (UPI)">Online (UPI)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row2" style="margin-bottom: 16px; align-items: end;">
+        <div class="field">
+          <label for="exp-note">Reason / Details (Optional)</label>
+          <input id="exp-note" class="input" type="text" placeholder="e.g. A4 Rim 5 sheets / Printer drum service / Self kharch" />
+        </div>
+        <button id="btn-add-expense" type="button" class="btn btn-amber" style="height: 42px;">+ Record Expense</button>
+      </div>
+
+      <div class="sec-title">
+        <span>Expense History</span>
+        <strong id="exp-total-badge" style="color:var(--red);">Total: ₹0.00</strong>
+      </div>
+      <div id="expenses-list"></div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: CUSTOMER DIRECT-TO-WHATSAPP QR CODE
+         ====================================================================== -->
+    <section id="panel-qr" class="card hidden">
+      <div class="sec-title">
+        <span>Customer Direct WhatsApp File Send QR</span>
+        <span style="font-size:0.74rem;color:var(--green);">No store size/limit issue — sends direct to WhatsApp</span>
+      </div>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:14px;">
+        Customer scans this QR code on their phone and opens WhatsApp directly to your studio number (<strong>+91 97239 30541</strong>) so they can send their PDF or photo file straight to your WhatsApp without hitting store upload limits.
+      </p>
+
+      <div class="row2" style="align-items: center;">
+        <div style="text-align: center; padding: 16px; background: var(--subtle); border: 1px solid var(--border-light); border-radius: 14px;">
+          <img id="cust-wa-qr-img" src="" alt="Customer WhatsApp QR" style="max-width: 220px; width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #fff;" />
+          <div style="margin-top: 10px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+            <button id="btn-dl-cust-qr" type="button" class="btn btn-primary btn-sm">⬇ Download QR PNG</button>
+            <a id="btn-test-cust-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">💬 Open WhatsApp Link</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="field" style="margin-bottom: 10px;">
+            <label for="qr-wa-phone">Studio WhatsApp Number (With Country Code)</label>
+            <input id="qr-wa-phone" class="input" type="tel" value="919723930541" />
+          </div>
+          <div class="field" style="margin-bottom: 10px;">
+            <label for="qr-wa-greeting">Pre-filled Customer Message</label>
+            <input id="qr-wa-greeting" class="input" type="text" value="Assalamu Alaikum AtoZ Digital Studio! I want to print my file:" />
+          </div>
+          <button id="btn-update-cust-qr" type="button" class="btn btn-dark">🔄 Update Customer QR</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 5: SETUP (Shop Profile, JSON + Firebase Cloud Sync, Rates & Signature)
          ====================================================================== -->
     <section id="panel-rates" class="card hidden">
 
       <!-- Shop Profile Settings -->
       <div style="margin-bottom: 20px; padding: 16px; background: var(--subtle); border-radius: 12px; border: 1px solid var(--border-light);">
         <div class="sec-title" style="color: var(--navy);">Shop Profile &amp; UPI Details</div>
-        <p style="font-size: 0.78rem; color: var(--muted); margin-bottom: 12px;">These details appear on invoices and WhatsApp messages. If no custom QR is uploaded, a dynamic amount UPI QR is generated automatically.</p>
-
         <div class="row2">
           <div class="field">
             <label>Shop Name</label>
@@ -672,24 +791,32 @@
         </div>
       </div>
 
-      <!-- Cloud Sync (Pre-configured with your Apps Script URL) -->
+      <!-- Firebase Realtime Database Cloud Backup (Configured for atoz-pos-billing-suite) -->
       <div style="margin-bottom: 20px; padding: 16px; background: var(--green-soft); border-radius: 12px; border: 1px solid #a7f3d0;">
-        <div class="sec-title" style="border-bottom-color: #a7f3d0; color: #065f46;">Cloud Backup (Phone ↔ Shop PC Sync — Connected)</div>
+        <div class="sec-title" style="border-bottom-color: #a7f3d0; color: #065f46;">Firebase Realtime Database Backup (atoz-pos-billing-suite)</div>
         <p style="font-size: 0.78rem; color: #047857; margin-bottom: 10px;">
-          Your Google Apps Script URL is pre-connected below. Bills and Khata sync automatically between your mobile app and shop PC.
+          Pre-filled for project <strong>atoz-pos-billing-suite</strong> (default URL without Singapore region). You can also export/import a local <strong>JSON</strong> backup anytime from <strong>Khata &amp; Refund</strong>.
         </p>
+        <div class="row2" style="margin-bottom: 8px;">
+          <div class="field">
+            <label for="fb-db-url">Firebase Database URL</label>
+            <input id="fb-db-url" class="input" type="url" placeholder="https://atoz-pos-billing-suite-default-rtdb.firebaseio.com" style="background:#fff;" />
+          </div>
+          <div class="field">
+            <label for="fb-secret-key">Database Secret / Auth Token (Optional)</label>
+            <input id="fb-secret-key" class="input" type="password" placeholder="Leave blank if test/open rules" style="background:#fff;" />
+          </div>
+        </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <input id="pos-gas-url" class="input" type="url" style="flex: 1; background: #fff;" />
-          <button id="btn-save-pos-gas" type="button" class="btn btn-green btn-sm" style="height: 42px;">Save URL</button>
+          <button id="btn-save-fb" type="button" class="btn btn-green btn-sm">💾 Save Firebase Settings</button>
+          <button id="btn-fb-push" type="button" class="btn btn-dark btn-sm">⬆ Push Local to Firebase</button>
+          <button id="btn-fb-pull" type="button" class="btn btn-outline btn-sm" style="background:#fff;">⬇ Pull Firebase to App</button>
         </div>
       </div>
 
       <!-- Signature Upload Section -->
       <div style="margin-bottom: 20px; padding: 16px; background: var(--blue-soft); border-radius: 12px; border: 1px solid #bfdbfe;">
         <div class="sec-title" style="border-bottom-color: #bfdbfe; color: var(--navy);">Upload Shop Signature / Stamp</div>
-        <p style="font-size: 0.78rem; color: var(--muted); margin-bottom: 12px;">
-          Upload a PNG of your signature or shop stamp. It appears automatically on the bottom right of the A4 Invoice.
-        </p>
         <div class="row2" style="align-items: center;">
           <div class="field">
             <input type="file" id="sign-upload" accept="image/*" class="input" style="padding: 6px; background: #fff;" />
@@ -767,9 +894,41 @@
     </div>
   </div>
 
+  <!-- ================= POST-BILLING REFUND MODAL ================= -->
+  <div id="refund-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content" style="max-width: 480px;">
+      <div class="modal-header">
+        <strong>Record Post-Billing Refund (Debit)</strong>
+        <button id="btn-close-refund" type="button" class="btn btn-outline btn-sm">✕ Close</button>
+      </div>
+      <p id="ref-inv-summary" style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;"></p>
+
+      <div class="row2" style="margin-bottom: 10px;">
+        <div class="field">
+          <label for="ref-amount">Refund Amount (₹)</label>
+          <input id="ref-amount" class="input" type="number" min="0.5" step="0.5" />
+        </div>
+        <div class="field">
+          <label for="ref-mode">Refund Paid Via</label>
+          <select id="ref-mode" class="select">
+            <option value="Cash">Cash</option>
+            <option value="Online (UPI)">Online (UPI)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom: 14px;">
+        <label for="ref-reason">Reason After Billing (Required for Report)</label>
+        <input id="ref-reason" class="input" type="text" placeholder="e.g. Wrong payment / Print cancelled after billing / Duplicate charge" />
+      </div>
+
+      <button id="btn-confirm-refund" type="button" class="btn btn-danger">↩ Save Refund &amp; Update Credit/Debit</button>
+    </div>
+  </div>
+
   <script>
     /* ========================================================================
-       0. EMBEDDED QR GENERATOR (Crisp Auto-Fallback Dynamic UPI QR)
+       0. EMBEDDED QR GENERATOR (UPI + Customer WhatsApp QR)
        ======================================================================== */
     const MiniQR = (function () {
       const PAD0 = 0xEC, PAD1 = 0x11;
@@ -797,17 +956,17 @@
         return arr.slice(arr.length - (gen.length - 1));
       }
       function rsGen(ecLen) { let p = [1]; for (let i = 0; i < ecLen; i++) p = polyMul(p, [1, gexp(i)]); return p; }
-      const TAB_M = [null, [26,10,1,16,0,0], [44,16,1,28,0,0], [70,26,1,44,0,0], [100,18,2,32,0,0], [134,24,2,43,0,0], [172,16,4,27,0,0], [196,18,4,31,0,0], [242,22,2,38,2,39], [292,22,3,36,2,37], [346,26,4,43,1,44]];
-      const ALIGN = [null, [], [6,18], [6,22], [6,26], [6,30], [6,34], [6,22,38], [6,24,42], [6,26,46], [6,28,50]];
+      const TAB_M = [null, [26,10,1,16,0,0], [44,16,1,28,0,0], [70,26,1,44,0,0], [100,18,2,32,0,0], [134,24,2,43,0,0], [172,16,4,27,0,0], [196,18,4,31,0,0], [242,22,2,38,2,39], [292,22,3,36,2,37], [346,26,4,43,1,44], [404,20,4,50,1,51], [466,24,2,36,4,37]];
+      const ALIGN = [null, [], [6,18], [6,22], [6,26], [6,30], [6,34], [6,22,38], [6,24,42], [6,26,46], [6,28,50], [6,30,54], [6,32,58]];
 
       function generate(text) {
-        const bytes = new TextEncoder().encode(text || 'upi://pay?pa=zakir.t921@oksbi&pn=AtoZ%20Digital%20Studio&cu=INR');
+        const bytes = new TextEncoder().encode(text || 'https://wa.me/919723930541');
         let ver = 1;
-        for (; ver <= 10; ver++) {
+        for (; ver <= 12; ver++) {
           const info = TAB_M[ver];
           if (bytes.length + (ver <= 9 ? 2 : 3) <= info[2] * info[3] + info[4] * info[5]) break;
         }
-        if (ver > 10) ver = 10;
+        if (ver > 12) ver = 12;
         const [, ecPer, g1b, g1d, g2b, g2d] = TAB_M[ver];
         const totalData = g1b * g1d + g2b * g2d;
         const bits = [];
@@ -878,14 +1037,14 @@
         return { size, modules: mod };
       }
 
-      function toDataURL(text) {
+      function toDataURL(text, color) {
         const c = document.createElement('canvas');
-        c.width = 240; c.height = 240;
+        c.width = 260; c.height = 260;
         const ctx = c.getContext('2d');
         const qr = generate(text);
         const pad = 16, mod = (c.width - pad * 2) / qr.size;
         ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
-        ctx.fillStyle = '#0f2b62';
+        ctx.fillStyle = color || '#0f2b62';
         for (let r = 0; r < qr.size; r++) for (let col = 0; col < qr.size; col++) if (qr.modules[r][col]) ctx.fillRect(Math.floor(pad + col * mod), Math.floor(pad + r * mod), Math.ceil(mod), Math.ceil(mod));
         return c.toDataURL('image/png');
       }
@@ -894,16 +1053,15 @@
     })();
 
     /* ========================================================================
-       1. HELPERS & STATE
+       1. HELPERS & VECTOR PDF
        ======================================================================== */
-    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbyEBQjH0shcLnzSexXBf2UZVHy0HCcVTYTLTPg42qTmuVxxT6AzHf29xLBQTkhdk68Taw/exec";
+    const DEFAULT_FB_URL = "https://atoz-pos-billing-suite-default-rtdb.firebaseio.com";
     const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
     const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     const money = (n) => Number(n || 0).toFixed(2);
     const invNoStr = (n) => 'INV-' + String(n).padStart(2, '0');
     const escHtml = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    /* Direct Vector PDF Download */
     function downloadVectorPDF(inv, shopInfo) {
       const escPdf = (s) => String(s || '').replace(/[^\x20-\x7E]/g, ' ').replace(/([()\\])/g, '\\$1');
       const lines = [
@@ -920,7 +1078,6 @@
         '/F2 10 Tf 0 -16 Td (Item Description                          Qty      Rate        Amount) Tj',
         '/F1 10 Tf 0 -14 Td (--------------------------------------------------------------------------) Tj',
       ];
-
       inv.items.forEach((it) => {
         const nameCol = escPdf(it.detail).slice(0, 38).padEnd(40, ' ');
         const qtyCol = String(it.qty).padStart(5, ' ');
@@ -928,9 +1085,11 @@
         const amtCol = ('Rs.' + money(it.amount)).padStart(12, ' ');
         lines.push('0 -16 Td (' + nameCol + qtyCol + rateCol + amtCol + ') Tj');
       });
-
       lines.push('0 -18 Td (--------------------------------------------------------------------------) Tj');
       lines.push('0 -18 Td (Subtotal : Rs. ' + money(inv.subtotal) + '    |    Discount : Rs. ' + money(inv.discount) + ') Tj');
+      if (Number(inv.refundedAmount) > 0) {
+        lines.push('0 -18 Td (Refunded After Bill : -Rs. ' + money(inv.refundedAmount) + ' (' + escPdf(inv.refundReason) + ')) Tj');
+      }
       lines.push('/F2 13 Tf 0 -24 Td (GRAND TOTAL : Rs. ' + money(inv.grandTotal) + '/-) Tj');
       lines.push('/F1 10 Tf 0 -28 Td (YOUR SATISFACTION, OUR PRIORITY - Thank you for visiting!) Tj');
       lines.push('ET');
@@ -964,12 +1123,14 @@
     }
 
     (function () {
-      const LS_SERVICES = 'atoz_pos_services_v4';
-      const LS_INVOICES = 'atoz_pos_invoices_v4';
-      const LS_COUNTER  = 'atoz_pos_inv_counter_v4';
+      const LS_SERVICES  = 'atoz_pos_services_v6';
+      const LS_INVOICES  = 'atoz_pos_invoices_v6';
+      const LS_EXPENSES  = 'atoz_pos_expenses_v6';
+      const LS_COUNTER   = 'atoz_pos_inv_counter_v6';
       const LS_SIGNATURE = 'atoz_pos_signature_v1';
       const LS_SHOP_INFO = 'atoz_pos_shop_info_v1';
-      const LS_GAS_URL = 'atoz_pos_gas_url_v1';
+      const LS_FB_CFG    = 'atoz_pos_firebase_v2';
+      const LS_QR_CFG    = 'atoz_pos_wa_qr_v1';
 
       const DEFAULT_SERVICES = [
         { id: 'srv1',  name: 'B&W Print',                     type: 'print', rate1: 3,   dup50: 5,   dup100: 4,   dupPlus: 3.5 },
@@ -992,37 +1153,24 @@
         upiQrBase64: ''
       };
 
-      const loadServices = () => {
-        try {
-          const saved = JSON.parse(localStorage.getItem(LS_SERVICES) || 'null');
-          if (Array.isArray(saved) && saved.length) {
-            return saved.map((s) => ({
-              id: s.id || ('srv' + uid()), name: s.name || 'Service', type: s.type === 'job' ? 'job' : 'print',
-              rate1: Number(s.rate1) || 0, dup50: Number(s.dup50) || 0, dup100: Number(s.dup100) || 0, dupPlus: Number(s.dupPlus) || 0,
-            }));
-          }
-        } catch (_) {}
-        return JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+      const loadJson = (key, fallback) => {
+        try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? fallback : v; } catch (_) { return fallback; }
       };
 
-      const loadShopInfo = () => {
-        try {
-          const saved = JSON.parse(localStorage.getItem(LS_SHOP_INFO) || 'null');
-          if (saved) return Object.assign({}, DEFAULT_SHOP_INFO, saved);
-        } catch (_) {}
-        return Object.assign({}, DEFAULT_SHOP_INFO);
-      };
-
+      const savedFb = loadJson(LS_FB_CFG, {});
       const state = {
-        services: loadServices(),
-        shopInfo: loadShopInfo(),
-        invoices: JSON.parse(localStorage.getItem(LS_INVOICES) || '[]'),
+        services: loadJson(LS_SERVICES, JSON.parse(JSON.stringify(DEFAULT_SERVICES))),
+        shopInfo: Object.assign({}, DEFAULT_SHOP_INFO, loadJson(LS_SHOP_INFO, {})),
+        invoices: loadJson(LS_INVOICES, []),
+        expenses: loadJson(LS_EXPENSES, []),
         invCounter: Number(localStorage.getItem(LS_COUNTER) || '1') || 1,
+        fbCfg: { dbUrl: savedFb.dbUrl || DEFAULT_FB_URL, secret: savedFb.secret || '' },
+        qrCfg: Object.assign({ phone: '919723930541', greeting: 'Assalamu Alaikum AtoZ Digital Studio! I want to print my file:' }, loadJson(LS_QR_CFG, {})),
         cart: [],
         payMode: 'Cash',
         lastPreviewInv: null,
+        refundTargetInvNo: null,
         signature: localStorage.getItem(LS_SIGNATURE) || '',
-        gasUrl: localStorage.getItem(LS_GAS_URL) || DEFAULT_GAS_URL,
       };
 
       const toastEl = document.getElementById('toast');
@@ -1037,29 +1185,105 @@
       function persist() {
         localStorage.setItem(LS_SERVICES, JSON.stringify(state.services));
         localStorage.setItem(LS_INVOICES, JSON.stringify(state.invoices));
+        localStorage.setItem(LS_EXPENSES, JSON.stringify(state.expenses));
         localStorage.setItem(LS_COUNTER, String(state.invCounter));
         localStorage.setItem(LS_SHOP_INFO, JSON.stringify(state.shopInfo));
-        localStorage.setItem(LS_GAS_URL, state.gasUrl);
+        localStorage.setItem(LS_FB_CFG, JSON.stringify(state.fbCfg));
+        localStorage.setItem(LS_QR_CFG, JSON.stringify(state.qrCfg));
       }
 
+      /* ================= FIREBASE REALTIME DB SYNC ================= */
+      function fbEndpoint(path) {
+        const base = String(state.fbCfg.dbUrl || DEFAULT_FB_URL).trim().replace(/\/+$/, '');
+        if (!base) return '';
+        const auth = state.fbCfg.secret ? ('?auth=' + encodeURIComponent(state.fbCfg.secret.trim())) : '';
+        return base + '/atoz_studio/' + path + '.json' + auth;
+      }
+
+      async function pushToFirebase(silent) {
+        const ep = fbEndpoint('data');
+        if (!ep) { if (!silent) toast('Enter Firebase Database URL in Setup first'); return; }
+        try {
+          const payload = {
+            invoices: state.invoices,
+            expenses: state.expenses,
+            invCounter: state.invCounter,
+            services: state.services,
+            updatedAt: new Date().toISOString()
+          };
+          const resp = await fetch(ep, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          if (!silent) toast('Backed up to Firebase Cloud!');
+        } catch (err) {
+          if (!silent) toast('Firebase push failed: ' + err.message);
+        }
+      }
+
+      async function pullFromFirebase(silent) {
+        const ep = fbEndpoint('data');
+        if (!ep) { if (!silent) toast('Enter Firebase Database URL in Setup first'); return; }
+        try {
+          const resp = await fetch(ep);
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          if (data && typeof data === 'object') {
+            if (Array.isArray(data.invoices)) {
+              const map = new Map(state.invoices.map((x) => [x.invNo, x]));
+              data.invoices.forEach((x) => { if (x && x.invNo) map.set(x.invNo, x); });
+              state.invoices = Array.from(map.values());
+            }
+            if (Array.isArray(data.expenses)) {
+              const emap = new Map(state.expenses.map((x) => [x.id, x]));
+              data.expenses.forEach((x) => { if (x && x.id) emap.set(x.id, x); });
+              state.expenses = Array.from(emap.values());
+            }
+            if (Number(data.invCounter) > state.invCounter) {
+              state.invCounter = Number(data.invCounter);
+            }
+            if (Array.isArray(data.services) && data.services.length) {
+              state.services = data.services;
+            }
+            persist();
+            renderPOS();
+            renderHistory();
+            renderExpenses();
+            if (!silent) toast('Loaded data from Firebase Cloud!');
+          }
+        } catch (err) {
+          if (!silent) toast('Firebase pull failed: ' + err.message);
+        }
+      }
+
+      /* ================= PROFILE & QR ================= */
       function getEffectiveUpiQr(amount) {
         if (state.shopInfo.upiQrBase64) return state.shopInfo.upiQrBase64;
         const upi = state.shopInfo.upi || 'zakir.t921@oksbi';
         const url = 'upi://pay?pa=' + encodeURIComponent(upi) + '&pn=' + encodeURIComponent(state.shopInfo.name) + (amount > 0 ? '&am=' + Number(amount).toFixed(2) : '') + '&cu=INR';
-        return MiniQR.toDataURL(url);
+        return MiniQR.toDataURL(url, '#0f2b62');
+      }
+
+      function renderCustomerWaQR() {
+        const digits = String(state.qrCfg.phone || '919723930541').replace(/[^0-9]/g, '') || '919723930541';
+        const waUrl = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(state.qrCfg.greeting || '');
+        document.getElementById('cust-wa-qr-img').src = MiniQR.toDataURL(waUrl, '#059669');
+        document.getElementById('btn-test-cust-wa').href = waUrl;
       }
 
       function updateProfileUI() {
         document.getElementById('display-shop-name').textContent = state.shopInfo.name;
         document.getElementById('display-shop-info').textContent = `${state.shopInfo.address} • ${state.shopInfo.phone}`;
-
         document.getElementById('shop-name').value = state.shopInfo.name;
         document.getElementById('shop-address').value = state.shopInfo.address;
         document.getElementById('shop-phone').value = state.shopInfo.phone;
         document.getElementById('shop-upi').value = state.shopInfo.upi;
-        document.getElementById('pos-gas-url').value = state.gasUrl;
-        document.getElementById('btn-cloud-sync-now').classList.toggle('hidden', !state.gasUrl);
-
+        document.getElementById('fb-db-url').value = state.fbCfg.dbUrl || DEFAULT_FB_URL;
+        document.getElementById('fb-secret-key').value = state.fbCfg.secret || '';
+        document.getElementById('qr-wa-phone').value = state.qrCfg.phone || '919723930541';
+        document.getElementById('qr-wa-greeting').value = state.qrCfg.greeting || '';
         document.getElementById('pos-upi-text').textContent = 'UPI: ' + state.shopInfo.upi;
 
         if (state.shopInfo.upiQrBase64) {
@@ -1068,8 +1292,10 @@
         } else {
           document.getElementById('upi-qr-preview').style.display = 'none';
         }
+        renderCustomerWaQR();
       }
 
+      /* ================= DUPLEX & BILLING MATH ================= */
       function hasDuplex(it) { return it.type === 'print' && (it.dup50 > 0 || it.dup100 > 0 || it.dupPlus > 0); }
       function duplexRateFor(it) {
         const totalPages = it.pages * it.copies;
@@ -1205,9 +1431,7 @@
 
         const isUpi = state.payMode === 'Online (UPI)';
         document.getElementById('upi-qr-panel').classList.toggle('hidden', !isUpi);
-        if (isUpi) {
-          document.getElementById('pos-upi-img').src = getEffectiveUpiQr(t.grandTotal);
-        }
+        if (isUpi) document.getElementById('pos-upi-img').src = getEffectiveUpiQr(t.grandTotal);
 
         document.getElementById('btn-preview').disabled = state.cart.length === 0;
 
@@ -1315,15 +1539,24 @@
       function buildCurrentInvoiceObject() {
         const t = computeBill(); const now = new Date();
         const items = []; state.cart.forEach((it) => { expandInvoiceLines(it).forEach((ln) => items.push(ln)); });
+        const isUdhar = state.payMode === 'Unpaid / Khata';
         return {
           invNo: invNoStr(state.invCounter),
           dateStr: now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
           dateISO: now.toISOString().slice(0, 10),
           customer: document.getElementById('c-name').value.trim() || 'Walk-in Customer',
           phone: document.getElementById('c-phone').value.trim(),
-          payMode: state.payMode, items,
+          payMode: state.payMode,
+          items,
           summary: state.cart.map((it) => it.name + ' (' + itemTag(it) + ')').join(', '),
-          subtotal: t.subtotal, discount: t.discount, grandTotal: t.grandTotal,
+          subtotal: t.subtotal,
+          discount: t.discount,
+          grandTotal: t.grandTotal,
+          paidAmount: isUdhar ? 0 : t.grandTotal,
+          dueAmount: isUdhar ? t.grandTotal : 0,
+          refundedAmount: 0,
+          refundReason: '',
+          refundDate: '',
         };
       }
 
@@ -1339,6 +1572,9 @@
         const sigHTML = state.signature ? `<img src="${state.signature}" alt="Signature">` : `<div style="height: 50px;"></div>`;
         const qrImgSrc = getEffectiveUpiQr(inv.grandTotal);
         const invoiceQrHtml = `<img src="${qrImgSrc}" alt="UPI QR"><br><span style="font-size:8px;color:#475569;">Scan to Pay</span>`;
+        const refLine = Number(inv.refundedAmount) > 0
+          ? `<div class="inv-tot-row" style="color:#b91c1c;"><span>Post-Bill Refund (${escHtml(inv.refundReason || 'Adjustment')})</span><span>-₹${money(inv.refundedAmount)}</span></div>`
+          : '';
 
         return `
           <div class="inv-doc">
@@ -1375,6 +1611,7 @@
             <div class="inv-totals">
               <div class="inv-tot-row"><span>Subtotal</span><span>₹${money(inv.subtotal)}</span></div>
               <div class="inv-tot-row"><span>Discount</span><span>₹${money(inv.discount)}</span></div>
+              ${refLine}
               <div class="inv-tot-row grand"><span>GRAND TOTAL</span><span>₹${money(inv.grandTotal)}/-</span></div>
             </div>
             <div class="inv-sign-area">
@@ -1398,13 +1635,7 @@
           document.getElementById('c-phone').value = '';
           persist();
           renderPOS();
-          if (state.gasUrl) {
-            fetch(state.gasUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({ action: 'saveInvoice', invoice: inv }),
-            }).catch(() => {});
-          }
+          pushToFirebase(true);
         }
       }
 
@@ -1421,7 +1652,6 @@
       document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.add('hidden'));
       modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
 
-      /* 1. Direct PDF File Download */
       document.getElementById('btn-modal-direct-pdf').addEventListener('click', () => {
         const inv = state.lastPreviewInv;
         if (!inv) return;
@@ -1431,34 +1661,16 @@
         toast(inv.invNo + ' saved & PDF downloaded!');
       });
 
-      /* 2. Print A4 Invoice */
       document.getElementById('btn-modal-pdf').addEventListener('click', () => {
         const inv = state.lastPreviewInv;
         if (!inv) return;
         const win = window.open('', '_blank');
         if (!win) { toast('Allow pop-ups to print A4 invoice.'); return; }
-
         const style = document.querySelector('style').textContent;
         win.document.write(`
-          <html>
-            <head>
-              <meta charset="utf-8">
-              <title>${escHtml(inv.invNo)}</title>
-              <style>
-                ${style}
-                body { padding: 0; background: #fff; }
-                .inv-doc { border: none; padding: 0; max-width: 100%; margin: 0; }
-                @page { size: A4; margin: 15mm; }
-              </style>
-            </head>
-            <body>
-              ${getInvoiceHTML(inv)}
-              <script>
-                window.onafterprint = function() { window.close(); };
-                setTimeout(function() { window.print(); }, 250);
-              <\/script>
-            </body>
-          </html>
+          <html><head><meta charset="utf-8"><title>${escHtml(inv.invNo)}</title>
+          <style>${style} body{padding:0;background:#fff;} .inv-doc{border:none;padding:0;max-width:100%;margin:0;} @page{size:A4;margin:15mm;} </style></head>
+          <body>${getInvoiceHTML(inv)}<script>window.onafterprint=function(){window.close();};setTimeout(function(){window.print();},250);<\/script></body></html>
         `);
         win.document.close();
         finalizeInvoiceIfNew(inv);
@@ -1466,20 +1678,12 @@
         toast(inv.invNo + ' opened for A4 print.');
       });
 
-      /* 3. Thermal Receipt Print */
       document.getElementById('btn-modal-thermal').addEventListener('click', () => {
         const inv = state.lastPreviewInv;
         if (!inv) return;
         const win = window.open('', '_blank');
         if (!win) { toast('Allow pop-ups to print receipt.'); return; }
-
-        const rowsHtml = inv.items.map((it) => `
-          <tr>
-            <td style="padding:2px 0;">${escHtml(it.detail)}</td>
-            <td style="text-align:right;padding:2px 0;">${it.qty}×${it.rate}</td>
-            <td style="text-align:right;padding:2px 0;">₹${money(it.amount)}</td>
-          </tr>`).join('');
-
+        const rowsHtml = inv.items.map((it) => `<tr><td style="padding:2px 0;">${escHtml(it.detail)}</td><td style="text-align:right;padding:2px 0;">${it.qty}×${it.rate}</td><td style="text-align:right;padding:2px 0;">₹${money(it.amount)}</td></tr>`).join('');
         win.document.write(`
           <html><head><meta charset="utf-8"><title>Receipt</title></head>
           <body style="font-family:monospace;width:300px;margin:0 auto;padding:10px;">
@@ -1487,14 +1691,8 @@
             <p style="text-align:center;font-size:11px;margin:4px 0 8px;">${escHtml(state.shopInfo.address)}<br>Ph: ${escHtml(state.shopInfo.phone)}</p><hr>
             <div style="font-size:11px;">${escHtml(inv.invNo)} | ${escHtml(inv.dateStr)}<br>Customer: ${escHtml(inv.customer)}<br>Payment: ${escHtml(inv.payMode)}</div><hr>
             <table style="width:100%;font-size:11px;border-collapse:collapse;">${rowsHtml}</table><hr>
-            <div style="font-size:11px;display:flex;justify-content:space-between;"><span>Subtotal</span><span>₹${money(inv.subtotal)}</span></div>
-            <div style="font-size:11px;display:flex;justify-content:space-between;"><span>Discount</span><span>-₹${money(inv.discount)}</span></div>
-            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:bold;margin-top:6px;border-top:1px dashed #000;padding-top:4px;"><span>TOTAL</span><span>₹${money(inv.grandTotal)}</span></div>
-            <p style="text-align:center;font-size:10px;margin-top:10px;">Thank you!</p>
-            <script>
-              window.onafterprint = function() { window.close(); };
-              setTimeout(function() { window.print(); }, 250);
-            <\/script>
+            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:bold;margin-top:6px;"><span>TOTAL</span><span>₹${money(inv.grandTotal)}</span></div>
+            <script>window.onafterprint=function(){window.close();};setTimeout(function(){window.print();},250);<\/script>
           </body></html>
         `);
         win.document.close();
@@ -1504,47 +1702,122 @@
       });
 
       /* ======================================================================
-         HISTORY TAB
+         KHATA, CREDIT/DEBIT REPORT & POST-BILLING REFUND
          ====================================================================== */
+      const refundModal = document.getElementById('refund-modal');
+
+      function openRefundModal(invNo) {
+        const inv = state.invoices.find((x) => x.invNo === invNo);
+        if (!inv) return;
+        const maxRefund = round2(Math.max(0, (Number(inv.paidAmount) || 0) - (Number(inv.refundedAmount) || 0)));
+        if (maxRefund <= 0) {
+          toast('No refundable paid amount left on ' + invNo);
+          return;
+        }
+        state.refundTargetInvNo = invNo;
+        document.getElementById('ref-inv-summary').textContent =
+          `${inv.invNo} • ${inv.customer} (Bill Total: ₹${money(inv.grandTotal)}, Max Refundable: ₹${money(maxRefund)})`;
+        document.getElementById('ref-amount').value = String(maxRefund);
+        document.getElementById('ref-amount').max = String(maxRefund);
+        document.getElementById('ref-reason').value = '';
+        refundModal.classList.remove('hidden');
+      }
+
+      document.getElementById('btn-close-refund').addEventListener('click', () => refundModal.classList.add('hidden'));
+      refundModal.addEventListener('click', (e) => { if (e.target === refundModal) refundModal.classList.add('hidden'); });
+
+      document.getElementById('btn-confirm-refund').addEventListener('click', () => {
+        const inv = state.invoices.find((x) => x.invNo === state.refundTargetInvNo);
+        if (!inv) return;
+        const maxRefund = round2(Math.max(0, (Number(inv.paidAmount) || 0) - (Number(inv.refundedAmount) || 0)));
+        const amt = round2(Number(document.getElementById('ref-amount').value) || 0);
+        const reason = document.getElementById('ref-reason').value.trim();
+        const mode = document.getElementById('ref-mode').value;
+
+        if (amt <= 0 || amt > maxRefund) {
+          toast('Enter valid refund amount up to ₹' + money(maxRefund));
+          return;
+        }
+        if (!reason) {
+          toast('Please mention why refund happened after billing');
+          return;
+        }
+
+        inv.refundedAmount = round2((Number(inv.refundedAmount) || 0) + amt);
+        inv.refundReason = reason + (inv.refundReason ? ' | ' + reason : '');
+        inv.refundMode = mode;
+        inv.refundDate = new Date().toLocaleDateString('en-IN') + ' ' + new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        if (inv.refundedAmount >= (Number(inv.paidAmount) || 0)) {
+          inv.payMode = 'Refunded (' + mode + ')';
+        } else {
+          inv.payMode = 'Partially Refunded (' + mode + ')';
+        }
+
+        persist();
+        renderHistory();
+        pushToFirebase(true);
+        refundModal.classList.add('hidden');
+        toast('Refund ₹' + money(amt) + ' recorded on ' + inv.invNo);
+      });
+
       function renderHistory() {
-        const todayISO = new Date().toISOString().slice(0, 10);
-        let todaySum = 0, paidSum = 0, dueSum = 0;
+        let grossCredit = 0;
+        let totalRefundDebit = 0;
+        let netCollected = 0;
+        const totalExpenses = round2(state.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0));
 
         state.invoices.forEach((inv) => {
-          if (inv.dateISO === todayISO) todaySum += Number(inv.grandTotal) || 0;
-          if (inv.payMode === 'Unpaid / Khata') dueSum += Number(inv.grandTotal) || 0;
-          else paidSum += Number(inv.grandTotal) || 0;
+          const g = Number(inv.grandTotal) || 0;
+          const paid = inv.paidAmount !== undefined ? Number(inv.paidAmount) : (/udhar|khata|unpaid/i.test(inv.payMode) ? 0 : g);
+          const ref = Number(inv.refundedAmount) || 0;
+          grossCredit += g;
+          totalRefundDebit += ref;
+          netCollected += Math.max(0, paid - ref);
         });
 
-        document.getElementById('st-today').textContent = '₹' + money(todaySum);
-        document.getElementById('st-paid').textContent = '₹' + money(paidSum);
-        document.getElementById('st-due').textContent = '₹' + money(dueSum);
-        document.getElementById('st-count').textContent = state.invoices.length;
+        const netInHand = round2(netCollected - totalExpenses);
+
+        document.getElementById('st-gross').textContent = '₹' + money(grossCredit);
+        document.getElementById('st-refund').textContent = '-₹' + money(totalRefundDebit);
+        document.getElementById('st-paid').textContent = '₹' + money(netCollected);
+        document.getElementById('st-exp').textContent = '-₹' + money(totalExpenses);
+        document.getElementById('st-net').textContent = '₹' + money(netInHand);
 
         const q = document.getElementById('search-inv').value.trim().toLowerCase();
         const filtered = state.invoices.filter((inv) => !q || inv.invNo.toLowerCase().includes(q) || inv.customer.toLowerCase().includes(q));
 
         const list = document.getElementById('history-list');
         if (filtered.length === 0) {
-          list.innerHTML = '<p style="font-size:0.84rem;color:var(--muted);">No invoices found.</p>'; return;
+          list.innerHTML = '<p style="font-size:0.84rem;color:var(--muted);">No invoices recorded yet.</p>';
+          return;
         }
 
         list.innerHTML = '';
         filtered.forEach((inv) => {
-          const isDue = inv.payMode === 'Unpaid / Khata';
-          const div = document.createElement('div'); div.className = 'inv-row';
-          const discTxt = Number(inv.discount) > 0 ? ` • <span style="color:var(--green);font-weight:800;">Discount ₹${money(inv.discount)}</span>` : '';
+          const isDue = /udhar|khata|unpaid/i.test(inv.payMode);
+          const hasRef = Number(inv.refundedAmount) > 0;
+          const canRefund = !isDue && ((Number(inv.paidAmount) || Number(inv.grandTotal) || 0) - (Number(inv.refundedAmount) || 0) > 0);
+          const div = document.createElement('div');
+          div.className = 'inv-row';
+
+          const refundBadge = hasRef ? `<span class="badge bg-refund">Refunded -₹${money(inv.refundedAmount)}</span>` : '';
+          const statusBadge = `<span class="badge ${isDue ? 'bg-due' : 'bg-paid'}">${escHtml(inv.payMode)} • ₹${money(inv.grandTotal)}</span>`;
+          const refundDetailHtml = hasRef
+            ? `<div class="refund-note">Post-Billing Refund (${escHtml(inv.refundDate || '')}, ${escHtml(inv.refundMode || '')}): <strong>${escHtml(inv.refundReason || 'Issued after billing')}</strong></div>`
+            : '';
 
           div.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
               <div><strong>${escHtml(inv.invNo)}</strong> • ${escHtml(inv.customer)}</div>
-              <span class="badge ${isDue ? 'bg-due' : 'bg-paid'}">${escHtml(inv.payMode)} • ₹${money(inv.grandTotal)}</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">${statusBadge}${refundBadge}</div>
             </div>
-            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">${escHtml(inv.dateStr)} • ${escHtml(inv.summary || '')} ${discTxt}</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">${escHtml(inv.dateStr)} • ${escHtml(inv.summary || '')}</div>
+            ${refundDetailHtml}
             <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn-outline btn-sm" data-view="${escHtml(inv.invNo)}">👁️ Preview</button>
               <button type="button" class="btn btn-outline btn-sm" data-dlpdf="${escHtml(inv.invNo)}">⬇ PDF</button>
               ${isDue ? `<button type="button" class="btn btn-green btn-sm" style="width:auto;" data-paid="${escHtml(inv.invNo)}">✓ Mark Paid</button>` : ''}
+              ${canRefund ? `<button type="button" class="btn btn-danger btn-sm" data-refund="${escHtml(inv.invNo)}">↩ Record Refund</button>` : ''}
             </div>`;
           list.appendChild(div);
         });
@@ -1554,6 +1827,7 @@
         const viewId = e.target.dataset.view;
         const paidId = e.target.dataset.paid;
         const dlPdfId = e.target.dataset.dlpdf;
+        const refId = e.target.dataset.refund;
         if (viewId) {
           const inv = state.invoices.find((x) => x.invNo === viewId);
           if (inv) { state.lastPreviewInv = inv; modalBody.innerHTML = getInvoiceHTML(inv); modal.classList.remove('hidden'); }
@@ -1564,55 +1838,191 @@
           const inv = state.invoices.find((x) => x.invNo === paidId);
           if (inv) {
             inv.payMode = 'Cash (Settled)';
+            inv.paidAmount = inv.grandTotal;
+            inv.dueAmount = 0;
             persist();
             renderHistory();
+            pushToFirebase(true);
             toast(paidId + ' marked Paid!');
-            if (state.gasUrl) {
-              fetch(state.gasUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action: 'markPaid', invNo: paidId }),
-              }).catch(() => {});
-            }
           }
+        } else if (refId) {
+          openRefundModal(refId);
         }
       });
 
       document.getElementById('search-inv').addEventListener('input', renderHistory);
 
-      async function syncFromCloud(silent) {
-        if (!state.gasUrl) return;
-        try {
-          const resp = await fetch(state.gasUrl);
-          const data = await resp.json();
-          if (data && data.ok && Array.isArray(data.invoices)) {
-            const map = new Map(state.invoices.map((x) => [x.invNo, x]));
-            data.invoices.forEach((x) => { if (x.invNo) map.set(x.invNo, x); });
-            state.invoices = Array.from(map.values());
-            persist();
-            renderHistory();
-            if (!silent) toast('Synced ' + data.invoices.length + ' cloud invoices!');
-          }
-        } catch (_) {
-          if (!silent) toast('Cloud sync failed. Check URL.');
-        }
-      }
+      /* JSON Backup Export & Import */
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const backupObj = {
+          app: 'AtoZ Digital Studio POS',
+          exportedAt: new Date().toISOString(),
+          invCounter: state.invCounter,
+          invoices: state.invoices,
+          expenses: state.expenses,
+          services: state.services,
+          shopInfo: state.shopInfo,
+        };
+        const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'AtoZ-POS-Backup-' + new Date().toISOString().slice(0, 10) + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+        toast('JSON Backup downloaded!');
+      });
 
-      document.getElementById('btn-cloud-sync-now').addEventListener('click', () => syncFromCloud(false));
+      const importJsonInput = document.getElementById('import-json-input');
+      document.getElementById('btn-import-json-trigger').addEventListener('click', () => importJsonInput.click());
+      importJsonInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || '{}'));
+            if (Array.isArray(parsed.invoices)) {
+              const map = new Map(state.invoices.map((x) => [x.invNo, x]));
+              parsed.invoices.forEach((x) => { if (x && x.invNo) map.set(x.invNo, x); });
+              state.invoices = Array.from(map.values());
+            }
+            if (Array.isArray(parsed.expenses)) {
+              const emap = new Map(state.expenses.map((x) => [x.id, x]));
+              parsed.expenses.forEach((x) => { if (x && x.id) emap.set(x.id, x); });
+              state.expenses = Array.from(emap.values());
+            }
+            if (Number(parsed.invCounter) > state.invCounter) state.invCounter = Number(parsed.invCounter);
+            if (Array.isArray(parsed.services) && parsed.services.length) state.services = parsed.services;
+            persist();
+            renderPOS();
+            renderHistory();
+            renderExpenses();
+            pushToFirebase(true);
+            toast('JSON Backup restored!');
+          } catch (_) {
+            toast('Invalid JSON backup file');
+          }
+          importJsonInput.value = '';
+        };
+        reader.readAsText(file);
+      });
 
       document.getElementById('btn-export-csv').addEventListener('click', () => {
-        const rows = [['InvoiceNo', 'Date', 'Customer', 'Phone', 'PaymentMode', 'Subtotal', 'Discount', 'GrandTotal', 'Items']];
+        const rows = [['InvoiceNo', 'Date', 'Customer', 'Phone', 'PaymentMode', 'Subtotal', 'Discount', 'Refunded', 'RefundReason', 'GrandTotal', 'Items']];
         state.invoices.forEach((inv) => {
-          rows.push([inv.invNo, inv.dateStr, '"' + String(inv.customer).replace(/"/g, '""') + '"', inv.phone, inv.payMode, inv.subtotal, inv.discount, inv.grandTotal, '"' + String(inv.summary || '').replace(/"/g, '""') + '"']);
+          rows.push([
+            inv.invNo, inv.dateStr,
+            '"' + String(inv.customer).replace(/"/g, '""') + '"',
+            inv.phone, inv.payMode, inv.subtotal, inv.discount,
+            inv.refundedAmount || 0,
+            '"' + String(inv.refundReason || '').replace(/"/g, '""') + '"',
+            inv.grandTotal,
+            '"' + String(inv.summary || '').replace(/"/g, '""') + '"'
+          ]);
         });
         const csv = rows.map((r) => r.join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
         const url = URL.createObjectURL(blob); const a = document.createElement('a');
-        a.href = url; a.download = 'AtoZ-Bills.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        a.href = url; a.download = 'AtoZ-Bills-Ledger.csv'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
       });
 
       /* ======================================================================
-         SETUP TAB (Rates, Shop Info, Cloud Sync & Signature)
+         SHOP & SELF EXPENSES TAB
+         ====================================================================== */
+      document.querySelectorAll('.chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('exp-category').value = btn.dataset.expCat;
+          document.getElementById('exp-amount').focus();
+        });
+      });
+
+      document.getElementById('btn-add-expense').addEventListener('click', () => {
+        const cat = document.getElementById('exp-category').value;
+        const amt = round2(Number(document.getElementById('exp-amount').value) || 0);
+        const mode = document.getElementById('exp-mode').value;
+        const note = document.getElementById('exp-note').value.trim();
+        if (amt <= 0) { toast('Enter expense amount'); return; }
+        const now = new Date();
+        state.expenses.unshift({
+          id: uid(),
+          category: cat,
+          amount: amt,
+          mode,
+          note: note || cat,
+          dateStr: now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+        });
+        document.getElementById('exp-amount').value = '';
+        document.getElementById('exp-note').value = '';
+        persist();
+        renderExpenses();
+        renderHistory();
+        pushToFirebase(true);
+        toast(cat + ' expense recorded');
+      });
+
+      function renderExpenses() {
+        const total = round2(state.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0));
+        document.getElementById('exp-total-badge').textContent = 'Total: ₹' + money(total);
+        const box = document.getElementById('expenses-list');
+        if (state.expenses.length === 0) {
+          box.innerHTML = '<p style="font-size:0.84rem;color:var(--muted);">No shop or self expenses recorded yet.</p>';
+          return;
+        }
+        box.innerHTML = '';
+        state.expenses.forEach((e) => {
+          const div = document.createElement('div');
+          div.className = 'inv-row';
+          div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <div><strong>${escHtml(e.category)}</strong> • ${escHtml(e.note)}</div>
+              <span class="badge bg-due">-₹${money(e.amount)} (${escHtml(e.mode)})</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+              <span style="font-size:0.76rem;color:var(--muted);">${escHtml(e.dateStr)}</span>
+              <button type="button" class="btn btn-danger btn-sm" data-del-exp="${escHtml(e.id)}">Remove</button>
+            </div>`;
+          box.appendChild(div);
+        });
+      }
+
+      document.getElementById('expenses-list').addEventListener('click', (e) => {
+        const delId = e.target.dataset.delExp;
+        if (!delId) return;
+        state.expenses = state.expenses.filter((x) => x.id !== delId);
+        persist();
+        renderExpenses();
+        renderHistory();
+        pushToFirebase(true);
+        toast('Expense removed');
+      });
+
+      /* ======================================================================
+         CUSTOMER QR TAB
+         ====================================================================== */
+      document.getElementById('btn-update-cust-qr').addEventListener('click', () => {
+        state.qrCfg.phone = document.getElementById('qr-wa-phone').value.trim() || '919723930541';
+        state.qrCfg.greeting = document.getElementById('qr-wa-greeting').value.trim();
+        persist();
+        renderCustomerWaQR();
+        toast('Customer WhatsApp QR updated!');
+      });
+
+      document.getElementById('btn-dl-cust-qr').addEventListener('click', () => {
+        const src = document.getElementById('cust-wa-qr-img').src;
+        if (!src) return;
+        const a = document.createElement('a');
+        a.download = 'AtoZ-Customer-WhatsApp-QR.png';
+        a.href = src;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+
+      /* ======================================================================
+         SETUP TAB
          ====================================================================== */
       ['shop-name', 'shop-address', 'shop-phone', 'shop-upi'].forEach((id) => {
         document.getElementById(id).addEventListener('input', (e) => {
@@ -1620,38 +2030,32 @@
           if (id === 'shop-address') state.shopInfo.address = e.target.value;
           if (id === 'shop-phone') state.shopInfo.phone = e.target.value;
           if (id === 'shop-upi') state.shopInfo.upi = e.target.value;
-          persist();
-          updateProfileUI();
-          updateTotals();
+          persist(); updateProfileUI(); updateTotals();
         });
       });
 
-      document.getElementById('btn-save-pos-gas').addEventListener('click', () => {
-        state.gasUrl = document.getElementById('pos-gas-url').value.trim();
+      document.getElementById('btn-save-fb').addEventListener('click', () => {
+        state.fbCfg.dbUrl = document.getElementById('fb-db-url').value.trim() || DEFAULT_FB_URL;
+        state.fbCfg.secret = document.getElementById('fb-secret-key').value.trim();
         persist();
-        updateProfileUI();
-        toast(state.gasUrl ? 'Cloud Backup URL saved!' : 'Cloud Backup URL cleared.');
+        toast('Firebase settings saved!');
       });
+      document.getElementById('btn-fb-push').addEventListener('click', () => pushToFirebase(false));
+      document.getElementById('btn-fb-pull').addEventListener('click', () => pullFromFirebase(false));
 
       const upiQrUpload = document.getElementById('upi-qr-upload');
       upiQrUpload.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
+        const file = e.target.files[0]; if (!file) return;
         const reader = new FileReader();
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const MAX_WIDTH = 480;
-            const scale = Math.min(1, MAX_WIDTH / img.width);
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const MAX_WIDTH = 480; const scale = Math.min(1, MAX_WIDTH / img.width);
+            canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             state.shopInfo.upiQrBase64 = canvas.toDataURL('image/png');
-            persist();
-            updateProfileUI(); updateTotals();
-            toast('Crisp UPI QR uploaded!');
+            persist(); updateProfileUI(); updateTotals(); toast('Crisp UPI QR uploaded!');
           };
           img.src = ev.target.result;
         };
@@ -1659,11 +2063,7 @@
       });
 
       document.getElementById('btn-remove-qr').addEventListener('click', () => {
-        state.shopInfo.upiQrBase64 = '';
-        persist();
-        upiQrUpload.value = '';
-        updateProfileUI(); updateTotals();
-        toast('Switched to Auto Dynamic UPI QR.');
+        state.shopInfo.upiQrBase64 = ''; persist(); upiQrUpload.value = ''; updateProfileUI(); updateTotals(); toast('Switched to Auto Dynamic UPI QR.');
       });
 
       const signUpload = document.getElementById('sign-upload');
@@ -1687,7 +2087,7 @@
             const canvas = document.createElement('canvas');
             const MAX_WIDTH = 360; const scale = Math.min(1, MAX_WIDTH / img.width);
             canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             state.signature = canvas.toDataURL('image/png');
             localStorage.setItem(LS_SIGNATURE, state.signature);
             renderSignature(); toast('Signature uploaded!');
@@ -1703,8 +2103,6 @@
 
       function renderRatesSetup() {
         const box = document.getElementById('rates-manage-list'); box.innerHTML = '';
-        if (state.services.length === 0) { box.innerHTML = '<p style="font-size:0.84rem;color:var(--muted);">No services yet. Add one above.</p>'; return; }
-
         state.services.forEach((svc) => {
           const isPrint = svc.type === 'print';
           const row = document.createElement('div'); row.className = 'srv-row';
@@ -1735,12 +2133,9 @@
       });
 
       ratesBox.addEventListener('change', (e) => {
-        const el = e.target;
-        if (el.dataset.f !== 'type') return;
-        const svc = state.services.find((s) => s.id === el.dataset.srv);
-        if (!svc) return;
-        svc.type = el.value;
-        if (svc.type === 'job') { svc.dup50 = 0; svc.dup100 = 0; svc.dupPlus = 0; }
+        const el = e.target; if (el.dataset.f !== 'type') return;
+        const svc = state.services.find((s) => s.id === el.dataset.srv); if (!svc) return;
+        svc.type = el.value; if (svc.type === 'job') { svc.dup50 = 0; svc.dup100 = 0; svc.dupPlus = 0; }
         persist(); renderRatesSetup(); renderQuickGrid();
       });
 
@@ -1757,8 +2152,7 @@
         const d50 = Number(document.getElementById('new-srv-dup50').value) || 0;
         const d100 = Number(document.getElementById('new-srv-dup100').value) || 0;
         const dp = Number(document.getElementById('new-srv-dupPlus').value) || 0;
-        if (!name) { toast('Enter name'); return; }
-        if (isNaN(r1) || r1 < 0) { toast('Enter rate'); return; }
+        if (!name || isNaN(r1) || r1 < 0) { toast('Enter valid name & rate'); return; }
         state.services.push({ id: 'srv' + uid(), name, type, rate1: r1, dup50: type === 'print' ? d50 : 0, dup100: type === 'print' ? d100 : 0, dupPlus: type === 'print' ? dp : 0 });
         persist();
         document.getElementById('new-srv-name').value = ''; document.getElementById('new-srv-rate1').value = ''; document.getElementById('new-srv-dup50').value = ''; document.getElementById('new-srv-dup100').value = ''; document.getElementById('new-srv-dupPlus').value = '';
@@ -1771,31 +2165,18 @@
         persist(); renderRatesSetup(); renderQuickGrid(); toast('Defaults restored');
       });
 
-      /* ======================================================================
-         PWA INSTALL & SERVICE WORKER REGISTRATION
-         ====================================================================== */
+      /* ================= PWA & TABS ================= */
       let deferredPrompt = null;
       const installBtn = document.getElementById('btn-install-pwa');
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installBtn.classList.remove('hidden');
-      });
+      window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; installBtn.classList.remove('hidden'); });
       installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        installBtn.classList.add('hidden');
+        if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; installBtn.classList.add('hidden');
       });
       if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
 
-      /* ======================================================================
-         NAVIGATION TABS
-         ====================================================================== */
-      const tabs = ['pos', 'history', 'rates'];
+      const tabs = ['pos', 'history', 'expenses', 'qr', 'rates'];
       tabs.forEach((t) => {
         document.getElementById('tab-' + t).addEventListener('click', () => {
           tabs.forEach((other) => {
@@ -1803,6 +2184,8 @@
             document.getElementById('panel-' + other).classList.toggle('hidden', other !== t);
           });
           if (t === 'history') renderHistory();
+          if (t === 'expenses') renderExpenses();
+          if (t === 'qr') renderCustomerWaQR();
           if (t === 'rates') renderRatesSetup();
         });
       });
@@ -1811,7 +2194,7 @@
       renderPOS();
       renderSignature();
       refreshCustomHint();
-      syncFromCloud(true);
+      if (state.fbCfg.dbUrl) pullFromFirebase(true);
     })();
   </script>
 </body>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atoz-pos-pwa-v2';
+const CACHE_NAME = 'atoz-pos-pwa-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
@@ -17,7 +17,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  if (event.request.url.includes('script.google.com')) return;
+  if (event.request.url.includes('firebaseio.com')) return;
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request))
   );
