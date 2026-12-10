@@ -1,7 +1,7 @@
 {
   "name": "AtoZ Digital Studio POS",
   "short_name": "AtoZ POS",
-  "description": "Shop POS Billing, Khata, Refund, Expenses & Customer WhatsApp QR App",
+  "description": "Shop POS Billing, Khata, Invoice Edit, Refund, Expenses & Dynamic/Static QR App",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

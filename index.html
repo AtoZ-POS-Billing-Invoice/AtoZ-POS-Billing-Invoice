@@ -10,6 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="AtoZ POS" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%230f2b62'/%3E%3Ctext x='64' y='74' font-family='sans-serif' font-weight='800' font-size='44' fill='%23ffffff' text-anchor='middle'%3EAtoZ%3C/text%3E%3Ctext x='64' y='100' font-family='sans-serif' font-weight='700' font-size='18' fill='%23f59e0b' text-anchor='middle'%3EPOS%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Gujarati:wght@500;600;700&display=swap');
 
@@ -47,22 +48,22 @@
     body { padding: 10px 8px 64px; }
     .wrap { max-width: 1200px; margin: 0 auto; width: 100%; }
 
-    /* ================= TOP BAR ================= */
+    /* ================= TOP BAR (NO OVERLAP ON MOBILE) ================= */
     .topbar {
       background: linear-gradient(135deg, #0b1e44, #1d4ed8);
       color: #ffffff;
-      padding: 14px 16px;
+      padding: 14px 14px;
       border-radius: 16px;
       margin-bottom: 16px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: stretch;
       gap: 12px;
       box-shadow: 0 10px 24px rgba(11, 30, 68, 0.16);
       width: 100%;
     }
 
-    @media (min-width: 880px) {
+    @media (min-width: 960px) {
       .topbar { flex-direction: row; align-items: center; justify-content: space-between; }
     }
 
@@ -71,52 +72,55 @@
 
     .top-actions {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 8px;
-      align-items: center;
+      align-items: stretch;
       width: 100%;
     }
 
-    @media (min-width: 880px) { .top-actions { width: auto; } }
+    @media (min-width: 960px) {
+      .top-actions { flex-direction: row; align-items: center; width: auto; }
+    }
 
     .nav-bar {
       display: flex;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 4px;
-      border-radius: 11px;
-      gap: 4px;
-      flex: 1;
       flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px;
+      border-radius: 11px;
+      gap: 6px;
+      width: 100%;
     }
 
     .nav-btn {
       padding: 8px 11px;
       border: none;
       border-radius: 8px;
-      background: transparent;
+      background: rgba(255, 255, 255, 0.08);
       color: #e2e8f0;
       font-family: inherit;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      flex: 1;
+      flex: 1 1 auto;
       text-align: center;
       white-space: nowrap;
     }
 
-    .nav-btn.active { background: #ffffff; color: var(--navy); }
+    .nav-btn.active { background: #ffffff; color: var(--navy); box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
 
     .install-btn {
       background: #f59e0b;
       color: #0f172a;
       border: none;
-      padding: 8px 12px;
+      padding: 9px 14px;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
+      text-align: center;
     }
 
     /* ================= LAYOUT ================= */
@@ -338,7 +342,7 @@
     .btn-amber { background: var(--amber); color: #ffffff; }
     .btn-outline { background: #ffffff; color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; }
-    .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 8px; width: auto; }
+    .btn-sm { padding: 7px 11px; font-size: 0.76rem; border-radius: 8px; width: auto; }
 
     /* ================= STATS & LEDGER ================= */
     .stats-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 18px; }
@@ -347,6 +351,21 @@
     .stat-card { background: var(--subtle); border: 1px solid var(--border-light); border-radius: 14px; padding: 14px; }
     .stat-card span { font-size: 0.73rem; font-weight: 700; color: var(--muted); display: block; }
     .stat-card strong { font-size: 1.2rem; font-weight: 800; color: var(--navy); display: block; margin-top: 2px; }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: var(--subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .filter-bar { grid-template-columns: 1.4fr 1fr 1fr auto; align-items: end; }
+    }
 
     .inv-row { border: 1px solid var(--border); background: var(--subtle); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
 
@@ -468,6 +487,21 @@
     .sign-box img { max-height: 50px; max-width: 150px; display: block; margin: 0 auto 4px; object-fit: contain; }
     .sign-box span { font-size: 10px; border-top: 1px solid #0f172a; padding-top: 4px; display: inline-block; }
 
+    .edit-banner {
+      background: var(--amber-soft);
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -483,9 +517,9 @@
       <div class="top-actions">
         <nav class="nav-bar">
           <button id="tab-pos" type="button" class="nav-btn active">🧾 Bill</button>
-          <button id="tab-history" type="button" class="nav-btn">📒 Khata &amp; Refund</button>
+          <button id="tab-history" type="button" class="nav-btn">📒 Khata &amp; Edit</button>
           <button id="tab-expenses" type="button" class="nav-btn">💸 Expenses</button>
-          <button id="tab-qr" type="button" class="nav-btn">📱 Customer QR</button>
+          <button id="tab-qr" type="button" class="nav-btn">📱 QR &amp; Records</button>
           <button id="tab-rates" type="button" class="nav-btn">⚙️ Setup</button>
         </nav>
         <button id="btn-install-pwa" type="button" class="install-btn hidden">📲 Install App</button>
@@ -493,10 +527,15 @@
     </header>
 
     <!-- ======================================================================
-         TAB 1: POS BILLING SCREEN
+         TAB 1: POS BILLING SCREEN (WITH EDIT INVOICE SUPPORT)
          ====================================================================== -->
     <main id="panel-pos" class="grid">
       <div class="card">
+        <div id="edit-mode-banner" class="edit-banner hidden">
+          <span id="edit-banner-text">✏️ Editing INV-01</span>
+          <button id="btn-cancel-edit" type="button" class="btn btn-outline btn-sm">Cancel Edit</button>
+        </div>
+
         <div class="sec-title">
           <span>1. Quick-Add Services</span>
           <span style="font-size:0.72rem;color:var(--blue);">Tap to add → set pages</span>
@@ -614,7 +653,7 @@
 
         <div id="upi-qr-panel" class="upi-box hidden">
           <div id="pos-upi-text" style="font-size:0.88rem;font-weight:800;color:var(--navy);margin-bottom:6px;">UPI: zakir.t921@oksbi</div>
-          <img id="pos-upi-img" src="" alt="UPI QR" style="max-width: 185px; width: 100%; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff;" />
+          <img id="pos-upi-img" src="" alt="UPI QR" style="max-width: 195px; width: 100%; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; padding: 6px;" />
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
@@ -629,7 +668,7 @@
     </main>
 
     <!-- ======================================================================
-         TAB 2: KHATA, CREDIT/DEBIT REPORT & POST-BILLING REFUND LOG
+         TAB 2: KHATA, MONTH/DATE/NAME SEARCH, INVOICE EDIT & REFUND
          ====================================================================== -->
     <section id="panel-history" class="hidden">
       <div class="stats-grid">
@@ -642,21 +681,38 @@
 
       <div class="card">
         <div class="sec-title">
-          <span>Invoices, Khata &amp; Post-Billing Refunds</span>
+          <span>Invoices, Khata, Edit &amp; Refunds</span>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input id="search-inv" class="input" type="text" placeholder="Search name or INV..." style="padding:6px 10px;font-size:0.8rem;width:155px;" />
             <button id="btn-export-json" type="button" class="btn btn-outline btn-sm">💾 Export JSON</button>
             <button id="btn-import-json-trigger" type="button" class="btn btn-outline btn-sm">📂 Import JSON</button>
             <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
             <button id="btn-export-csv" type="button" class="btn btn-outline btn-sm">⬇ CSV</button>
           </div>
         </div>
+
+        <!-- Month, Date & Name Search Filter Bar -->
+        <div class="filter-bar">
+          <div class="field">
+            <label for="search-inv">Search Customer Name / INV</label>
+            <input id="search-inv" class="input" type="text" placeholder="Type name, phone or INV-01..." />
+          </div>
+          <div class="field">
+            <label for="filter-month">Month Filter</label>
+            <input id="filter-month" class="input" type="month" />
+          </div>
+          <div class="field">
+            <label for="filter-date">Exact Date Filter</label>
+            <input id="filter-date" class="input" type="date" />
+          </div>
+          <button id="btn-clear-filters" type="button" class="btn btn-outline" style="height: 42px;">Reset Filter</button>
+        </div>
+
         <div id="history-list"></div>
       </div>
     </section>
 
     <!-- ======================================================================
-         TAB 3: SHOP & SELF EXPENSES (Rent, Electricity, Paper, Ink, Machine)
+         TAB 3: SHOP & SELF EXPENSES
          ====================================================================== -->
     <section id="panel-expenses" class="card hidden">
       <div class="sec-title">
@@ -680,7 +736,7 @@
             <option value="Shop Rent">Shop Rent</option>
             <option value="Electricity Bill">Electricity Bill</option>
             <option value="Paper Stock">Paper Stock</option>
-            <option value="Ink & Toner">Ink & Toner</option>
+            <option value="Ink & Toner">Ink &amp; Toner</option>
             <option value="Machine Service">Machine Service</option>
             <option value="Self / Personal">Self / Personal</option>
             <option value="Other">Other</option>
@@ -715,46 +771,91 @@
     </section>
 
     <!-- ======================================================================
-         TAB 4: CUSTOMER DIRECT-TO-WHATSAPP QR CODE
+         TAB 4: DYNAMIC & STATIC QR GENERATOR + MONTHLY/DATE/NAME QR RECORD
          ====================================================================== -->
     <section id="panel-qr" class="card hidden">
       <div class="sec-title">
-        <span>Customer Direct WhatsApp File Send QR</span>
-        <span style="font-size:0.74rem;color:var(--green);">No store size/limit issue — sends direct to WhatsApp</span>
+        <span>Dynamic &amp; Static QR Code Generator + Record Log</span>
+        <span style="font-size:0.74rem;color:var(--green);">Scannable QR for WhatsApp, UPI &amp; Custom Links</span>
       </div>
-      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:14px;">
-        Customer scans this QR code on their phone and opens WhatsApp directly to your studio number (<strong>+91 97239 30541</strong>) so they can send their PDF or photo file straight to your WhatsApp without hitting store upload limits.
-      </p>
 
-      <div class="row2" style="align-items: center;">
+      <div class="row2" style="align-items: start; margin-bottom: 18px;">
         <div style="text-align: center; padding: 16px; background: var(--subtle); border: 1px solid var(--border-light); border-radius: 14px;">
-          <img id="cust-wa-qr-img" src="" alt="Customer WhatsApp QR" style="max-width: 220px; width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #fff;" />
+          <div style="font-size:0.78rem;font-weight:800;color:var(--navy);margin-bottom:8px;" id="qr-preview-badge">DYNAMIC WHATSAPP QR</div>
+          <img id="cust-wa-qr-img" src="" alt="Scannable QR Code" style="max-width: 230px; width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #fff; padding: 8px;" />
           <div style="margin-top: 10px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
             <button id="btn-dl-cust-qr" type="button" class="btn btn-primary btn-sm">⬇ Download QR PNG</button>
-            <a id="btn-test-cust-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">💬 Open WhatsApp Link</a>
+            <a id="btn-test-cust-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">🔗 Test Link</a>
           </div>
         </div>
 
         <div>
-          <div class="field" style="margin-bottom: 10px;">
-            <label for="qr-wa-phone">Studio WhatsApp Number (With Country Code)</label>
-            <input id="qr-wa-phone" class="input" type="tel" value="919723930541" />
+          <div class="row2" style="margin-bottom: 10px;">
+            <div class="field">
+              <label for="qr-mode-type">QR Mode (Dynamic / Static)</label>
+              <select id="qr-mode-type" class="select">
+                <option value="Dynamic">Dynamic (Editable Label &amp; Note)</option>
+                <option value="Static">Static (Fixed Counter / Poster QR)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qr-purpose-type">QR Purpose</label>
+              <select id="qr-purpose-type" class="select">
+                <option value="WhatsApp File Send">WhatsApp File Send</option>
+                <option value="UPI Payment">UPI Payment</option>
+                <option value="Custom Link / Text">Custom Link / Text</option>
+              </select>
+            </div>
           </div>
+
           <div class="field" style="margin-bottom: 10px;">
-            <label for="qr-wa-greeting">Pre-filled Customer Message</label>
+            <label for="qr-record-label">Customer / Counter Label (For Search Record)</label>
+            <input id="qr-record-label" class="input" type="text" placeholder="e.g. Shop Counter WhatsApp / Ahmed Print / UPI Desk" />
+          </div>
+
+          <div class="field" style="margin-bottom: 10px;">
+            <label for="qr-wa-phone">WhatsApp Number / UPI ID / Custom URL</label>
+            <input id="qr-wa-phone" class="input" type="text" value="919723930541" />
+          </div>
+
+          <div class="field" style="margin-bottom: 10px;">
+            <label for="qr-wa-greeting">Pre-filled Message / Amount (₹)</label>
             <input id="qr-wa-greeting" class="input" type="text" value="Assalamu Alaikum AtoZ Digital Studio! I want to print my file:" />
           </div>
-          <button id="btn-update-cust-qr" type="button" class="btn btn-dark">🔄 Update Customer QR</button>
+
+          <button id="btn-update-cust-qr" type="button" class="btn btn-dark">🔄 Generate &amp; Save QR Record</button>
         </div>
       </div>
+
+      <!-- QR Records Filter by Month, Date & Name -->
+      <div class="sec-title">
+        <span>Saved QR Records (Search by Month, Date or Name)</span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="field">
+          <label for="qr-search-name">Search Label / Number</label>
+          <input id="qr-search-name" class="input" type="text" placeholder="Search QR label or number..." />
+        </div>
+        <div class="field">
+          <label for="qr-filter-month">Month</label>
+          <input id="qr-filter-month" class="input" type="month" />
+        </div>
+        <div class="field">
+          <label for="qr-filter-date">Exact Date</label>
+          <input id="qr-filter-date" class="input" type="date" />
+        </div>
+        <button id="btn-clear-qr-filters" type="button" class="btn btn-outline" style="height: 42px;">Reset</button>
+      </div>
+
+      <div id="qr-records-list"></div>
     </section>
 
     <!-- ======================================================================
-         TAB 5: SETUP (Shop Profile, JSON + Firebase Cloud Sync, Rates & Signature)
+         TAB 5: SETUP
          ====================================================================== -->
     <section id="panel-rates" class="card hidden">
 
-      <!-- Shop Profile Settings -->
       <div style="margin-bottom: 20px; padding: 16px; background: var(--subtle); border-radius: 12px; border: 1px solid var(--border-light);">
         <div class="sec-title" style="color: var(--navy);">Shop Profile &amp; UPI Details</div>
         <div class="row2">
@@ -791,20 +892,19 @@
         </div>
       </div>
 
-      <!-- Firebase Realtime Database Cloud Backup (Configured for atoz-pos-billing-suite) -->
       <div style="margin-bottom: 20px; padding: 16px; background: var(--green-soft); border-radius: 12px; border: 1px solid #a7f3d0;">
-        <div class="sec-title" style="border-bottom-color: #a7f3d0; color: #065f46;">Firebase Realtime Database Backup (atoz-pos-billing-suite)</div>
+        <div class="sec-title" style="border-bottom-color: #a7f3d0; color: #065f46;">Firebase Realtime Database Backup (Singapore)</div>
         <p style="font-size: 0.78rem; color: #047857; margin-bottom: 10px;">
-          Pre-filled for project <strong>atoz-pos-billing-suite</strong> (default URL without Singapore region). You can also export/import a local <strong>JSON</strong> backup anytime from <strong>Khata &amp; Refund</strong>.
+          Pre-set to <strong>https://atoz-pos-billing-suite-default-rtdb.asia-southeast1.firebasedatabase.app</strong>. Also keep local <strong>JSON</strong> backups from <strong>Khata &amp; Edit</strong>.
         </p>
         <div class="row2" style="margin-bottom: 8px;">
           <div class="field">
             <label for="fb-db-url">Firebase Database URL</label>
-            <input id="fb-db-url" class="input" type="url" placeholder="https://atoz-pos-billing-suite-default-rtdb.firebaseio.com" style="background:#fff;" />
+            <input id="fb-db-url" class="input" type="url" style="background:#fff;" />
           </div>
           <div class="field">
             <label for="fb-secret-key">Database Secret / Auth Token (Optional)</label>
-            <input id="fb-secret-key" class="input" type="password" placeholder="Leave blank if test/open rules" style="background:#fff;" />
+            <input id="fb-secret-key" class="input" type="password" placeholder="Leave blank if rules are true" style="background:#fff;" />
           </div>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -814,7 +914,6 @@
         </div>
       </div>
 
-      <!-- Signature Upload Section -->
       <div style="margin-bottom: 20px; padding: 16px; background: var(--blue-soft); border-radius: 12px; border: 1px solid #bfdbfe;">
         <div class="sec-title" style="border-bottom-color: #bfdbfe; color: var(--navy);">Upload Shop Signature / Stamp</div>
         <div class="row2" style="align-items: center;">
@@ -830,7 +929,6 @@
         <button id="btn-remove-sign" type="button" class="btn btn-outline btn-sm" style="margin-top: 10px; background: #fff;">Remove Signature</button>
       </div>
 
-      <!-- Rates Section -->
       <div class="sec-title">
         <span>Edit Studio Rates</span>
         <button id="btn-reset-rates" type="button" class="btn btn-outline btn-sm">Reset Defaults</button>
@@ -928,134 +1026,35 @@
 
   <script>
     /* ========================================================================
-       0. EMBEDDED QR GENERATOR (UPI + Customer WhatsApp QR)
+       0. REAL SCANNABLE QR CODE DATA URL GENERATOR (qrcode.js + Offline Matrix)
        ======================================================================== */
-    const MiniQR = (function () {
-      const PAD0 = 0xEC, PAD1 = 0x11;
-      const EXP = new Array(256), LOG = new Array(256);
-      EXP[0] = 1;
-      for (let i = 1; i < 256; i++) {
-        let v = EXP[i - 1] * 2;
-        if (v >= 256) v ^= 0x11d;
-        EXP[i] = v;
+    function makeScannableQRDataURL(text, darkColor) {
+      const payload = String(text || 'https://wa.me/919723930541');
+      if (typeof window.QRCode === 'function') {
+        try {
+          const holder = document.createElement('div');
+          new window.QRCode(holder, {
+            text: payload,
+            width: 260,
+            height: 260,
+            colorDark: darkColor || '#0f2b62',
+            colorLight: '#ffffff',
+            correctLevel: window.QRCode.CorrectLevel.M
+          });
+          const canvas = holder.querySelector('canvas');
+          if (canvas) return canvas.toDataURL('image/png');
+          const img = holder.querySelector('img');
+          if (img && img.src) return img.src;
+        } catch (_) {}
       }
-      for (let i = 0; i < 255; i++) LOG[EXP[i]] = i;
-      const gexp = (n) => { while (n < 0) n += 255; while (n >= 256) n -= 255; return EXP[n]; };
-      const glog = (n) => LOG[n];
-      function polyMul(a, b) {
-        const res = new Array(a.length + b.length - 1).fill(0);
-        for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) res[i + j] ^= gexp((glog(a[i]) + glog(b[j])) % 255);
-        return res;
-      }
-      function polyMod(div, gen) {
-        let arr = div.slice();
-        for (let i = 0; i <= div.length - gen.length; i++) {
-          const c = arr[i]; if (!c) continue;
-          for (let j = 0; j < gen.length; j++) arr[i + j] ^= gexp((glog(c) + glog(gen[j])) % 255);
-        }
-        return arr.slice(arr.length - (gen.length - 1));
-      }
-      function rsGen(ecLen) { let p = [1]; for (let i = 0; i < ecLen; i++) p = polyMul(p, [1, gexp(i)]); return p; }
-      const TAB_M = [null, [26,10,1,16,0,0], [44,16,1,28,0,0], [70,26,1,44,0,0], [100,18,2,32,0,0], [134,24,2,43,0,0], [172,16,4,27,0,0], [196,18,4,31,0,0], [242,22,2,38,2,39], [292,22,3,36,2,37], [346,26,4,43,1,44], [404,20,4,50,1,51], [466,24,2,36,4,37]];
-      const ALIGN = [null, [], [6,18], [6,22], [6,26], [6,30], [6,34], [6,22,38], [6,24,42], [6,26,46], [6,28,50], [6,30,54], [6,32,58]];
-
-      function generate(text) {
-        const bytes = new TextEncoder().encode(text || 'https://wa.me/919723930541');
-        let ver = 1;
-        for (; ver <= 12; ver++) {
-          const info = TAB_M[ver];
-          if (bytes.length + (ver <= 9 ? 2 : 3) <= info[2] * info[3] + info[4] * info[5]) break;
-        }
-        if (ver > 12) ver = 12;
-        const [, ecPer, g1b, g1d, g2b, g2d] = TAB_M[ver];
-        const totalData = g1b * g1d + g2b * g2d;
-        const bits = [];
-        const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
-        push(4, 4); push(bytes.length, ver <= 9 ? 8 : 16);
-        bytes.forEach((b) => push(b, 8));
-        push(0, Math.min(4, totalData * 8 - bits.length));
-        while (bits.length % 8 !== 0) bits.push(0);
-        const dataBytes = new Uint8Array(totalData);
-        for (let i = 0; i < bits.length / 8; i++) { let byte = 0; for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i * 8 + j]; dataBytes[i] = byte; }
-        let tog = 0;
-        for (let i = bits.length / 8; i < totalData; i++) { dataBytes[i] = tog === 0 ? PAD0 : PAD1; tog ^= 1; }
-        const gen = rsGen(ecPer), dBlocks = [], eBlocks = [];
-        let off = 0;
-        for (let b = 0; b < g1b; b++) { const sl = Array.from(dataBytes.slice(off, off + g1d)); off += g1d; dBlocks.push(sl); eBlocks.push(polyMod(sl.concat(new Array(ecPer).fill(0)), gen)); }
-        for (let b = 0; b < g2b; b++) { const sl = Array.from(dataBytes.slice(off, off + g2d)); off += g2d; dBlocks.push(sl); eBlocks.push(polyMod(sl.concat(new Array(ecPer).fill(0)), gen)); }
-        const cw = [], maxD = Math.max(g1d, g2d);
-        for (let i = 0; i < maxD; i++) dBlocks.forEach((bl) => { if (i < bl.length) cw.push(bl[i]); });
-        for (let i = 0; i < ecPer; i++) eBlocks.forEach((bl) => cw.push(bl[i]));
-        const size = ver * 4 + 17;
-        const mod = Array.from({ length: size }, () => new Uint8Array(size));
-        const func = Array.from({ length: size }, () => new Uint8Array(size));
-        const setF = (r, c, v) => { if (r >= 0 && r < size && c >= 0 && c < size) { mod[r][c] = v ? 1 : 0; func[r][c] = 1; } };
-        const finder = (row, col) => {
-          for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
-            const r = row + dr, c = col + dc;
-            if (r < 0 || r >= size || c < 0 || c >= size) continue;
-            setF(r, c, dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 && ((dr === 0 || dr === 6 || dc === 0 || dc === 6) || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)));
-          }
-        };
-        finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
-        const al = ALIGN[ver];
-        for (let i = 0; i < al.length; i++) for (let j = 0; j < al.length; j++) {
-          const r = al[i], c = al[j]; let ov = false;
-          for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) if (func[r + dr][c + dc]) ov = true;
-          if (!ov) for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setF(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-        }
-        for (let i = 8; i < size - 8; i++) { if (!func[6][i]) setF(6, i, i % 2 === 0); if (!func[i][6]) setF(i, 6, i % 2 === 0); }
-        for (let i = 0; i < 9; i++) { if (i !== 6) { func[8][i] = 1; func[i][8] = 1; } }
-        for (let i = 0; i < 8; i++) { func[8][size - 1 - i] = 1; func[size - 1 - i][8] = 1; }
-        setF(size - 8, 8, 1);
-        let bitIdx = 0, upward = true;
-        const totalBits = cw.length * 8;
-        for (let right = size - 1; right >= 1; right -= 2) {
-          if (right === 6) right = 5;
-          for (let v = 0; v < size; v++) {
-            const r = upward ? size - 1 - v : v;
-            for (let lr = 0; lr < 2; lr++) {
-              const c = right - lr;
-              if (!func[r][c]) {
-                let b = 0;
-                if (bitIdx < totalBits) { b = (cw[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1; bitIdx++; }
-                if ((r + c) % 2 === 0) b ^= 1;
-                mod[r][c] = b;
-              }
-            }
-          }
-          upward = !upward;
-        }
-        let rem = 0;
-        for (let i = 0; i < 10; i++) rem = (rem << 1) ^ (((rem >>> 9) & 1) * 0x537);
-        const fBits = rem ^ 0x5412;
-        for (let i = 0; i <= 5; i++) mod[8][i] = (fBits >>> i) & 1;
-        mod[8][7] = (fBits >>> 6) & 1; mod[8][8] = (fBits >>> 7) & 1; mod[7][8] = (fBits >>> 8) & 1;
-        for (let i = 9; i < 15; i++) mod[14 - i][8] = (fBits >>> i) & 1;
-        for (let i = 0; i < 8; i++) mod[size - 1 - i][8] = (fBits >>> i) & 1;
-        for (let i = 8; i < 15; i++) mod[8][size - 15 + i] = (fBits >>> i) & 1;
-        return { size, modules: mod };
-      }
-
-      function toDataURL(text, color) {
-        const c = document.createElement('canvas');
-        c.width = 260; c.height = 260;
-        const ctx = c.getContext('2d');
-        const qr = generate(text);
-        const pad = 16, mod = (c.width - pad * 2) / qr.size;
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
-        ctx.fillStyle = color || '#0f2b62';
-        for (let r = 0; r < qr.size; r++) for (let col = 0; col < qr.size; col++) if (qr.modules[r][col]) ctx.fillRect(Math.floor(pad + col * mod), Math.floor(pad + r * mod), Math.ceil(mod), Math.ceil(mod));
-        return c.toDataURL('image/png');
-      }
-
-      return { toDataURL };
-    })();
+      // Fallback API QR if offline and library cached not yet loaded
+      return 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data=' + encodeURIComponent(payload);
+    }
 
     /* ========================================================================
        1. HELPERS & VECTOR PDF
        ======================================================================== */
-    const DEFAULT_FB_URL = "https://atoz-pos-billing-suite-default-rtdb.firebaseio.com";
+    const DEFAULT_FB_URL = "https://atoz-pos-billing-suite-default-rtdb.asia-southeast1.firebasedatabase.app";
     const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
     const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     const money = (n) => Number(n || 0).toFixed(2);
@@ -1123,14 +1122,15 @@
     }
 
     (function () {
-      const LS_SERVICES  = 'atoz_pos_services_v6';
-      const LS_INVOICES  = 'atoz_pos_invoices_v6';
-      const LS_EXPENSES  = 'atoz_pos_expenses_v6';
-      const LS_COUNTER   = 'atoz_pos_inv_counter_v6';
+      const LS_SERVICES  = 'atoz_pos_services_v7';
+      const LS_INVOICES  = 'atoz_pos_invoices_v7';
+      const LS_EXPENSES  = 'atoz_pos_expenses_v7';
+      const LS_QR_LOGS   = 'atoz_pos_qr_records_v7';
+      const LS_COUNTER   = 'atoz_pos_inv_counter_v7';
       const LS_SIGNATURE = 'atoz_pos_signature_v1';
       const LS_SHOP_INFO = 'atoz_pos_shop_info_v1';
-      const LS_FB_CFG    = 'atoz_pos_firebase_v2';
-      const LS_QR_CFG    = 'atoz_pos_wa_qr_v1';
+      const LS_FB_CFG    = 'atoz_pos_firebase_v3';
+      const LS_QR_CFG    = 'atoz_pos_wa_qr_v2';
 
       const DEFAULT_SERVICES = [
         { id: 'srv1',  name: 'B&W Print',                     type: 'print', rate1: 3,   dup50: 5,   dup100: 4,   dupPlus: 3.5 },
@@ -1163,11 +1163,19 @@
         shopInfo: Object.assign({}, DEFAULT_SHOP_INFO, loadJson(LS_SHOP_INFO, {})),
         invoices: loadJson(LS_INVOICES, []),
         expenses: loadJson(LS_EXPENSES, []),
+        qrRecords: loadJson(LS_QR_LOGS, []),
         invCounter: Number(localStorage.getItem(LS_COUNTER) || '1') || 1,
         fbCfg: { dbUrl: savedFb.dbUrl || DEFAULT_FB_URL, secret: savedFb.secret || '' },
-        qrCfg: Object.assign({ phone: '919723930541', greeting: 'Assalamu Alaikum AtoZ Digital Studio! I want to print my file:' }, loadJson(LS_QR_CFG, {})),
+        qrCfg: Object.assign({
+          mode: 'Dynamic',
+          purpose: 'WhatsApp File Send',
+          label: 'Shop Counter WhatsApp',
+          phone: '919723930541',
+          greeting: 'Assalamu Alaikum AtoZ Digital Studio! I want to print my file:'
+        }, loadJson(LS_QR_CFG, {})),
         cart: [],
         payMode: 'Cash',
+        editingInvNo: null,
         lastPreviewInv: null,
         refundTargetInvNo: null,
         signature: localStorage.getItem(LS_SIGNATURE) || '',
@@ -1186,10 +1194,22 @@
         localStorage.setItem(LS_SERVICES, JSON.stringify(state.services));
         localStorage.setItem(LS_INVOICES, JSON.stringify(state.invoices));
         localStorage.setItem(LS_EXPENSES, JSON.stringify(state.expenses));
+        localStorage.setItem(LS_QR_LOGS, JSON.stringify(state.qrRecords));
         localStorage.setItem(LS_COUNTER, String(state.invCounter));
         localStorage.setItem(LS_SHOP_INFO, JSON.stringify(state.shopInfo));
         localStorage.setItem(LS_FB_CFG, JSON.stringify(state.fbCfg));
         localStorage.setItem(LS_QR_CFG, JSON.stringify(state.qrCfg));
+      }
+
+      function switchTab(t) {
+        ['pos', 'history', 'expenses', 'qr', 'rates'].forEach((other) => {
+          document.getElementById('tab-' + other).classList.toggle('active', other === t);
+          document.getElementById('panel-' + other).classList.toggle('hidden', other !== t);
+        });
+        if (t === 'history') renderHistory();
+        if (t === 'expenses') renderExpenses();
+        if (t === 'qr') { renderCustomerWaQR(); renderQrRecords(); }
+        if (t === 'rates') renderRatesSetup();
       }
 
       /* ================= FIREBASE REALTIME DB SYNC ================= */
@@ -1207,6 +1227,7 @@
           const payload = {
             invoices: state.invoices,
             expenses: state.expenses,
+            qrRecords: state.qrRecords,
             invCounter: state.invCounter,
             services: state.services,
             updatedAt: new Date().toISOString()
@@ -1241,6 +1262,11 @@
               data.expenses.forEach((x) => { if (x && x.id) emap.set(x.id, x); });
               state.expenses = Array.from(emap.values());
             }
+            if (Array.isArray(data.qrRecords)) {
+              const qmap = new Map(state.qrRecords.map((x) => [x.id, x]));
+              data.qrRecords.forEach((x) => { if (x && x.id) qmap.set(x.id, x); });
+              state.qrRecords = Array.from(qmap.values());
+            }
             if (Number(data.invCounter) > state.invCounter) {
               state.invCounter = Number(data.invCounter);
             }
@@ -1251,6 +1277,7 @@
             renderPOS();
             renderHistory();
             renderExpenses();
+            renderQrRecords();
             if (!silent) toast('Loaded data from Firebase Cloud!');
           }
         } catch (err) {
@@ -1263,14 +1290,32 @@
         if (state.shopInfo.upiQrBase64) return state.shopInfo.upiQrBase64;
         const upi = state.shopInfo.upi || 'zakir.t921@oksbi';
         const url = 'upi://pay?pa=' + encodeURIComponent(upi) + '&pn=' + encodeURIComponent(state.shopInfo.name) + (amount > 0 ? '&am=' + Number(amount).toFixed(2) : '') + '&cu=INR';
-        return MiniQR.toDataURL(url, '#0f2b62');
+        return makeScannableQRDataURL(url, '#0f2b62');
+      }
+
+      function buildQrTargetUrl() {
+        const purpose = state.qrCfg.purpose || 'WhatsApp File Send';
+        const target = String(state.qrCfg.phone || '919723930541').trim();
+        const extra = String(state.qrCfg.greeting || '').trim();
+        if (purpose === 'UPI Payment') {
+          const upi = target.includes('@') ? target : (state.shopInfo.upi || 'zakir.t921@oksbi');
+          const amt = Number(extra) > 0 ? '&am=' + Number(extra).toFixed(2) : '';
+          return 'upi://pay?pa=' + encodeURIComponent(upi) + '&pn=' + encodeURIComponent(state.shopInfo.name) + amt + '&cu=INR';
+        }
+        if (purpose === 'Custom Link / Text') {
+          return target || 'https://wa.me/919723930541';
+        }
+        const digits = target.replace(/[^0-9]/g, '') || '919723930541';
+        return 'https://wa.me/' + digits + (extra ? '?text=' + encodeURIComponent(extra) : '');
       }
 
       function renderCustomerWaQR() {
-        const digits = String(state.qrCfg.phone || '919723930541').replace(/[^0-9]/g, '') || '919723930541';
-        const waUrl = 'https://wa.me/' + digits + '?text=' + encodeURIComponent(state.qrCfg.greeting || '');
-        document.getElementById('cust-wa-qr-img').src = MiniQR.toDataURL(waUrl, '#059669');
-        document.getElementById('btn-test-cust-wa').href = waUrl;
+        const qrUrl = buildQrTargetUrl();
+        const mode = state.qrCfg.mode || 'Dynamic';
+        const purpose = state.qrCfg.purpose || 'WhatsApp File Send';
+        document.getElementById('qr-preview-badge').textContent = (mode + ' • ' + purpose).toUpperCase();
+        document.getElementById('cust-wa-qr-img').src = makeScannableQRDataURL(qrUrl, mode === 'Static' ? '#0f2b62' : '#059669');
+        document.getElementById('btn-test-cust-wa').href = qrUrl;
       }
 
       function updateProfileUI() {
@@ -1282,6 +1327,9 @@
         document.getElementById('shop-upi').value = state.shopInfo.upi;
         document.getElementById('fb-db-url').value = state.fbCfg.dbUrl || DEFAULT_FB_URL;
         document.getElementById('fb-secret-key').value = state.fbCfg.secret || '';
+        document.getElementById('qr-mode-type').value = state.qrCfg.mode || 'Dynamic';
+        document.getElementById('qr-purpose-type').value = state.qrCfg.purpose || 'WhatsApp File Send';
+        document.getElementById('qr-record-label').value = state.qrCfg.label || 'Shop Counter WhatsApp';
         document.getElementById('qr-wa-phone').value = state.qrCfg.phone || '919723930541';
         document.getElementById('qr-wa-greeting').value = state.qrCfg.greeting || '';
         document.getElementById('pos-upi-text').textContent = 'UPI: ' + state.shopInfo.upi;
@@ -1433,18 +1481,28 @@
         document.getElementById('upi-qr-panel').classList.toggle('hidden', !isUpi);
         if (isUpi) document.getElementById('pos-upi-img').src = getEffectiveUpiQr(t.grandTotal);
 
+        const activeInvNo = state.editingInvNo || invNoStr(state.invCounter);
+        document.getElementById('inv-no-badge').textContent = activeInvNo;
         document.getElementById('btn-preview').disabled = state.cart.length === 0;
+        document.getElementById('btn-preview').textContent = state.editingInvNo
+          ? ('💾 Preview & Update ' + state.editingInvNo)
+          : '👁️ Preview & Finalize Bill';
+
+        const editBanner = document.getElementById('edit-mode-banner');
+        editBanner.classList.toggle('hidden', !state.editingInvNo);
+        if (state.editingInvNo) {
+          document.getElementById('edit-banner-text').textContent = '✏️ Editing Saved Invoice: ' + state.editingInvNo;
+        }
 
         const lines = [];
         state.cart.forEach((it) => expandInvoiceLines(it).forEach((ln) => lines.push(`• ${ln.detail} — ${ln.qty} × ₹${ln.rate} = ₹${money(ln.amount)}`)));
         const custPhone = document.getElementById('c-phone').value.replace(/[^0-9]/g, '');
-        const msg = `*${state.shopInfo.name} — ${invNoStr(state.invCounter)}*\n${state.shopInfo.address}\nCustomer: ${document.getElementById('c-name').value.trim() || 'Customer'}\n${lines.join('\n')}\nSubtotal: ₹${money(t.subtotal)}\nDiscount: -₹${money(t.discount)}\n*Total: ₹${money(t.grandTotal)}* (${state.payMode})\nUPI: ${state.shopInfo.upi}`;
+        const msg = `*${state.shopInfo.name} — ${activeInvNo}*\n${state.shopInfo.address}\nCustomer: ${document.getElementById('c-name').value.trim() || 'Customer'}\n${lines.join('\n')}\nSubtotal: ₹${money(t.subtotal)}\nDiscount: -₹${money(t.discount)}\n*Total: ₹${money(t.grandTotal)}* (${state.payMode})\nUPI: ${state.shopInfo.upi}`;
         const waTarget = custPhone.length >= 10 ? (custPhone.length === 10 ? '91' + custPhone : custPhone) : '';
         document.getElementById('btn-wa-bill').href = waTarget ? `https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
       }
 
       function renderPOS() {
-        document.getElementById('inv-no-badge').textContent = invNoStr(state.invCounter);
         renderQuickGrid();
         renderCartTable();
         updateTotals();
@@ -1524,7 +1582,21 @@
         custHint.classList.add('hidden'); renderPOS(); toast(name + ' added');
       });
 
-      document.getElementById('btn-clear-bill').addEventListener('click', () => { state.cart = []; document.getElementById('sum-disc').value = '0'; renderPOS(); });
+      function resetBillEditor() {
+        state.cart = [];
+        state.editingInvNo = null;
+        document.getElementById('sum-disc').value = '0';
+        document.getElementById('c-name').value = '';
+        document.getElementById('c-phone').value = '';
+        renderPOS();
+      }
+
+      document.getElementById('btn-clear-bill').addEventListener('click', resetBillEditor);
+      document.getElementById('btn-cancel-edit').addEventListener('click', () => {
+        resetBillEditor();
+        toast('Invoice edit cancelled');
+      });
+
       document.querySelectorAll('.pay-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.payMode = btn.dataset.pay;
@@ -1540,23 +1612,28 @@
         const t = computeBill(); const now = new Date();
         const items = []; state.cart.forEach((it) => { expandInvoiceLines(it).forEach((ln) => items.push(ln)); });
         const isUdhar = state.payMode === 'Unpaid / Khata';
+        const existing = state.editingInvNo ? state.invoices.find((x) => x.invNo === state.editingInvNo) : null;
+
         return {
-          invNo: invNoStr(state.invCounter),
-          dateStr: now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
-          dateISO: now.toISOString().slice(0, 10),
+          invNo: existing ? existing.invNo : invNoStr(state.invCounter),
+          dateStr: existing ? existing.dateStr : (now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })),
+          dateISO: existing && existing.dateISO ? existing.dateISO : now.toISOString().slice(0, 10),
           customer: document.getElementById('c-name').value.trim() || 'Walk-in Customer',
           phone: document.getElementById('c-phone').value.trim(),
           payMode: state.payMode,
           items,
+          cartSnapshot: JSON.parse(JSON.stringify(state.cart)),
           summary: state.cart.map((it) => it.name + ' (' + itemTag(it) + ')').join(', '),
           subtotal: t.subtotal,
           discount: t.discount,
           grandTotal: t.grandTotal,
           paidAmount: isUdhar ? 0 : t.grandTotal,
           dueAmount: isUdhar ? t.grandTotal : 0,
-          refundedAmount: 0,
-          refundReason: '',
-          refundDate: '',
+          refundedAmount: existing ? (Number(existing.refundedAmount) || 0) : 0,
+          refundReason: existing ? (existing.refundReason || '') : '',
+          refundMode: existing ? (existing.refundMode || '') : '',
+          refundDate: existing ? (existing.refundDate || '') : '',
+          editedAt: existing ? (now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })) : '',
         };
       }
 
@@ -1625,16 +1702,19 @@
       }
 
       function finalizeInvoiceIfNew(inv) {
-        const exists = state.invoices.some((x) => x.invNo === inv.invNo);
-        if (!exists) {
+        const idx = state.invoices.findIndex((x) => x.invNo === inv.invNo);
+        if (idx >= 0) {
+          if (state.editingInvNo === inv.invNo) {
+            state.invoices[idx] = inv;
+            resetBillEditor();
+            persist();
+            pushToFirebase(true);
+          }
+        } else {
           state.invoices.unshift(inv);
           state.invCounter += 1;
-          state.cart = [];
-          document.getElementById('sum-disc').value = '0';
-          document.getElementById('c-name').value = '';
-          document.getElementById('c-phone').value = '';
+          resetBillEditor();
           persist();
-          renderPOS();
           pushToFirebase(true);
         }
       }
@@ -1702,7 +1782,45 @@
       });
 
       /* ======================================================================
-         KHATA, CREDIT/DEBIT REPORT & POST-BILLING REFUND
+         EDIT SAVED INVOICE INTO BILL TAB
+         ====================================================================== */
+      function startEditingInvoice(invNo) {
+        const inv = state.invoices.find((x) => x.invNo === invNo);
+        if (!inv) return;
+        state.editingInvNo = inv.invNo;
+        document.getElementById('c-name').value = inv.customer === 'Walk-in Customer' ? '' : inv.customer;
+        document.getElementById('c-phone').value = inv.phone || '';
+        document.getElementById('sum-disc').value = String(inv.discount || 0);
+
+        const baseMode = /udhar|khata|unpaid/i.test(inv.payMode)
+          ? 'Unpaid / Khata'
+          : (/upi|online/i.test(inv.payMode) ? 'Online (UPI)' : 'Cash');
+        state.payMode = baseMode;
+        document.querySelectorAll('.pay-pill').forEach((b) => b.classList.toggle('active', b.dataset.pay === baseMode));
+
+        if (Array.isArray(inv.cartSnapshot) && inv.cartSnapshot.length > 0) {
+          state.cart = JSON.parse(JSON.stringify(inv.cartSnapshot));
+        } else {
+          state.cart = (inv.items || []).map((ln) => ({
+            id: uid(),
+            name: ln.detail,
+            type: 'job',
+            pages: Number(ln.qty) || 1,
+            copies: 1,
+            printType: 'single',
+            rate1: Number(ln.rate) || 0,
+            dup50: 0,
+            dup100: 0,
+            dupPlus: 0,
+          }));
+        }
+        switchTab('pos');
+        renderPOS();
+        toast('Editing ' + inv.invNo + ' — make changes & finalize');
+      }
+
+      /* ======================================================================
+         KHATA, MONTH/DATE/NAME FILTER & POST-BILLING REFUND
          ====================================================================== */
       const refundModal = document.getElementById('refund-modal');
 
@@ -1760,13 +1878,35 @@
         toast('Refund ₹' + money(amt) + ' recorded on ' + inv.invNo);
       });
 
+      function normalizeInvISO(inv) {
+        if (inv.dateISO && /^\d{4}-\d{2}-\d{2}$/.test(inv.dateISO)) return inv.dateISO;
+        const m = String(inv.dateStr || '').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+        if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+        return '';
+      }
+
       function renderHistory() {
+        const q = document.getElementById('search-inv').value.trim().toLowerCase();
+        const fMonth = document.getElementById('filter-month').value;
+        const fDate = document.getElementById('filter-date').value;
+
+        const filtered = state.invoices.filter((inv) => {
+          const iso = normalizeInvISO(inv);
+          if (fDate && iso !== fDate) return false;
+          if (fMonth && (!iso || !iso.startsWith(fMonth))) return false;
+          if (q) {
+            const hay = `${inv.invNo} ${inv.customer} ${inv.phone || ''} ${inv.summary || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
         let grossCredit = 0;
         let totalRefundDebit = 0;
         let netCollected = 0;
         const totalExpenses = round2(state.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0));
 
-        state.invoices.forEach((inv) => {
+        filtered.forEach((inv) => {
           const g = Number(inv.grandTotal) || 0;
           const paid = inv.paidAmount !== undefined ? Number(inv.paidAmount) : (/udhar|khata|unpaid/i.test(inv.payMode) ? 0 : g);
           const ref = Number(inv.refundedAmount) || 0;
@@ -1783,12 +1923,9 @@
         document.getElementById('st-exp').textContent = '-₹' + money(totalExpenses);
         document.getElementById('st-net').textContent = '₹' + money(netInHand);
 
-        const q = document.getElementById('search-inv').value.trim().toLowerCase();
-        const filtered = state.invoices.filter((inv) => !q || inv.invNo.toLowerCase().includes(q) || inv.customer.toLowerCase().includes(q));
-
         const list = document.getElementById('history-list');
         if (filtered.length === 0) {
-          list.innerHTML = '<p style="font-size:0.84rem;color:var(--muted);">No invoices recorded yet.</p>';
+          list.innerHTML = '<p style="font-size:0.84rem;color:var(--muted);">No matching invoices found.</p>';
           return;
         }
 
@@ -1802,22 +1939,24 @@
 
           const refundBadge = hasRef ? `<span class="badge bg-refund">Refunded -₹${money(inv.refundedAmount)}</span>` : '';
           const statusBadge = `<span class="badge ${isDue ? 'bg-due' : 'bg-paid'}">${escHtml(inv.payMode)} • ₹${money(inv.grandTotal)}</span>`;
+          const editedNote = inv.editedAt ? ` • <span style="color:var(--blue);font-weight:700;">Edited ${escHtml(inv.editedAt)}</span>` : '';
           const refundDetailHtml = hasRef
             ? `<div class="refund-note">Post-Billing Refund (${escHtml(inv.refundDate || '')}, ${escHtml(inv.refundMode || '')}): <strong>${escHtml(inv.refundReason || 'Issued after billing')}</strong></div>`
             : '';
 
           div.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-              <div><strong>${escHtml(inv.invNo)}</strong> • ${escHtml(inv.customer)}</div>
+              <div><strong>${escHtml(inv.invNo)}</strong> • ${escHtml(inv.customer)}${inv.phone ? ' (' + escHtml(inv.phone) + ')' : ''}</div>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">${statusBadge}${refundBadge}</div>
             </div>
-            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">${escHtml(inv.dateStr)} • ${escHtml(inv.summary || '')}</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">${escHtml(inv.dateStr)}${editedNote} • ${escHtml(inv.summary || '')}</div>
             ${refundDetailHtml}
             <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn-outline btn-sm" data-view="${escHtml(inv.invNo)}">👁️ Preview</button>
+              <button type="button" class="btn btn-primary btn-sm" style="width:auto;" data-edit="${escHtml(inv.invNo)}">✏️ Edit</button>
               <button type="button" class="btn btn-outline btn-sm" data-dlpdf="${escHtml(inv.invNo)}">⬇ PDF</button>
               ${isDue ? `<button type="button" class="btn btn-green btn-sm" style="width:auto;" data-paid="${escHtml(inv.invNo)}">✓ Mark Paid</button>` : ''}
-              ${canRefund ? `<button type="button" class="btn btn-danger btn-sm" data-refund="${escHtml(inv.invNo)}">↩ Record Refund</button>` : ''}
+              ${canRefund ? `<button type="button" class="btn btn-danger btn-sm" data-refund="${escHtml(inv.invNo)}">↩ Refund</button>` : ''}
             </div>`;
           list.appendChild(div);
         });
@@ -1825,12 +1964,15 @@
 
       document.getElementById('history-list').addEventListener('click', (e) => {
         const viewId = e.target.dataset.view;
+        const editId = e.target.dataset.edit;
         const paidId = e.target.dataset.paid;
         const dlPdfId = e.target.dataset.dlpdf;
         const refId = e.target.dataset.refund;
         if (viewId) {
           const inv = state.invoices.find((x) => x.invNo === viewId);
           if (inv) { state.lastPreviewInv = inv; modalBody.innerHTML = getInvoiceHTML(inv); modal.classList.remove('hidden'); }
+        } else if (editId) {
+          startEditingInvoice(editId);
         } else if (dlPdfId) {
           const inv = state.invoices.find((x) => x.invNo === dlPdfId);
           if (inv) downloadVectorPDF(inv, state.shopInfo);
@@ -1850,7 +1992,16 @@
         }
       });
 
-      document.getElementById('search-inv').addEventListener('input', renderHistory);
+      ['search-inv', 'filter-month', 'filter-date'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderHistory);
+        document.getElementById(id).addEventListener('change', renderHistory);
+      });
+      document.getElementById('btn-clear-filters').addEventListener('click', () => {
+        document.getElementById('search-inv').value = '';
+        document.getElementById('filter-month').value = '';
+        document.getElementById('filter-date').value = '';
+        renderHistory();
+      });
 
       /* JSON Backup Export & Import */
       document.getElementById('btn-export-json').addEventListener('click', () => {
@@ -1860,6 +2011,7 @@
           invCounter: state.invCounter,
           invoices: state.invoices,
           expenses: state.expenses,
+          qrRecords: state.qrRecords,
           services: state.services,
           shopInfo: state.shopInfo,
         };
@@ -1894,12 +2046,18 @@
               parsed.expenses.forEach((x) => { if (x && x.id) emap.set(x.id, x); });
               state.expenses = Array.from(emap.values());
             }
+            if (Array.isArray(parsed.qrRecords)) {
+              const qmap = new Map(state.qrRecords.map((x) => [x.id, x]));
+              parsed.qrRecords.forEach((x) => { if (x && x.id) qmap.set(x.id, x); });
+              state.qrRecords = Array.from(qmap.values());
+            }
             if (Number(parsed.invCounter) > state.invCounter) state.invCounter = Number(parsed.invCounter);
             if (Array.isArray(parsed.services) && parsed.services.length) state.services = parsed.services;
             persist();
             renderPOS();
             renderHistory();
             renderExpenses();
+            renderQrRecords();
             pushToFirebase(true);
             toast('JSON Backup restored!');
           } catch (_) {
@@ -1952,6 +2110,7 @@
           amount: amt,
           mode,
           note: note || cat,
+          dateISO: now.toISOString().slice(0, 10),
           dateStr: now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
         });
         document.getElementById('exp-amount').value = '';
@@ -2000,21 +2159,109 @@
       });
 
       /* ======================================================================
-         CUSTOMER QR TAB
+         DYNAMIC / STATIC QR + MONTH/DATE/NAME RECORD TAB
          ====================================================================== */
+      function renderQrRecords() {
+        const q = document.getElementById('qr-search-name').value.trim().toLowerCase();
+        const fMonth = document.getElementById('qr-filter-month').value;
+        const fDate = document.getElementById('qr-filter-date').value;
+
+        const filtered = state.qrRecords.filter((rec) => {
+          const iso = rec.dateISO || '';
+          if (fDate && iso !== fDate) return false;
+          if (fMonth && (!iso || !iso.startsWith(fMonth))) return false;
+          if (q) {
+            const hay = `${rec.label} ${rec.mode} ${rec.purpose} ${rec.target} ${rec.note}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const box = document.getElementById('qr-records-list');
+        if (filtered.length === 0) {
+          box.innerHTML = '<p style="font-size:0.84rem;color:var(--muted);">No QR records found for this filter. Click "Generate & Save QR Record" above.</p>';
+          return;
+        }
+        box.innerHTML = '';
+        filtered.forEach((rec) => {
+          const div = document.createElement('div');
+          div.className = 'inv-row';
+          div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <div><strong>${escHtml(rec.label)}</strong> • ${escHtml(rec.purpose)}</div>
+              <span class="badge ${rec.mode === 'Static' ? 'bg-due' : 'bg-paid'}">${escHtml(rec.mode)} QR</span>
+            </div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;">${escHtml(rec.dateStr)} • Target: ${escHtml(rec.target)} ${rec.note ? '• ' + escHtml(rec.note) : ''}</div>
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" data-load-qr="${escHtml(rec.id)}">📱 Show QR</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-qr="${escHtml(rec.id)}">Remove</button>
+            </div>`;
+          box.appendChild(div);
+        });
+      }
+
+      document.getElementById('qr-records-list').addEventListener('click', (e) => {
+        const loadId = e.target.dataset.loadQr;
+        const delId = e.target.dataset.delQr;
+        if (loadId) {
+          const rec = state.qrRecords.find((x) => x.id === loadId);
+          if (rec) {
+            state.qrCfg = { mode: rec.mode, purpose: rec.purpose, label: rec.label, phone: rec.target, greeting: rec.note };
+            persist();
+            updateProfileUI();
+            toast('Loaded QR: ' + rec.label);
+          }
+        } else if (delId) {
+          state.qrRecords = state.qrRecords.filter((x) => x.id !== delId);
+          persist();
+          renderQrRecords();
+          pushToFirebase(true);
+          toast('QR record removed');
+        }
+      });
+
+      ['qr-search-name', 'qr-filter-month', 'qr-filter-date'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderQrRecords);
+        document.getElementById(id).addEventListener('change', renderQrRecords);
+      });
+      document.getElementById('btn-clear-qr-filters').addEventListener('click', () => {
+        document.getElementById('qr-search-name').value = '';
+        document.getElementById('qr-filter-month').value = '';
+        document.getElementById('qr-filter-date').value = '';
+        renderQrRecords();
+      });
+
       document.getElementById('btn-update-cust-qr').addEventListener('click', () => {
-        state.qrCfg.phone = document.getElementById('qr-wa-phone').value.trim() || '919723930541';
-        state.qrCfg.greeting = document.getElementById('qr-wa-greeting').value.trim();
+        const mode = document.getElementById('qr-mode-type').value;
+        const purpose = document.getElementById('qr-purpose-type').value;
+        const label = document.getElementById('qr-record-label').value.trim() || (purpose + ' QR');
+        const target = document.getElementById('qr-wa-phone').value.trim() || '919723930541';
+        const note = document.getElementById('qr-wa-greeting').value.trim();
+
+        state.qrCfg = { mode, purpose, label, phone: target, greeting: note };
+        const now = new Date();
+        state.qrRecords.unshift({
+          id: uid(),
+          mode,
+          purpose,
+          label,
+          target,
+          note,
+          dateISO: now.toISOString().slice(0, 10),
+          dateStr: now.toLocaleDateString('en-IN') + ' ' + now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+        });
         persist();
         renderCustomerWaQR();
-        toast('Customer WhatsApp QR updated!');
+        renderQrRecords();
+        pushToFirebase(true);
+        toast(mode + ' QR generated & saved to record!');
       });
 
       document.getElementById('btn-dl-cust-qr').addEventListener('click', () => {
         const src = document.getElementById('cust-wa-qr-img').src;
         if (!src) return;
         const a = document.createElement('a');
-        a.download = 'AtoZ-Customer-WhatsApp-QR.png';
+        a.download = 'AtoZ-' + (state.qrCfg.mode || 'Dynamic') + '-QR.png';
         a.href = src;
         document.body.appendChild(a);
         a.click();
@@ -2176,18 +2423,8 @@
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
 
-      const tabs = ['pos', 'history', 'expenses', 'qr', 'rates'];
-      tabs.forEach((t) => {
-        document.getElementById('tab-' + t).addEventListener('click', () => {
-          tabs.forEach((other) => {
-            document.getElementById('tab-' + other).classList.toggle('active', other === t);
-            document.getElementById('panel-' + other).classList.toggle('hidden', other !== t);
-          });
-          if (t === 'history') renderHistory();
-          if (t === 'expenses') renderExpenses();
-          if (t === 'qr') renderCustomerWaQR();
-          if (t === 'rates') renderRatesSetup();
-        });
+      ['pos', 'history', 'expenses', 'qr', 'rates'].forEach((t) => {
+        document.getElementById('tab-' + t).addEventListener('click', () => switchTab(t));
       });
 
       updateProfileUI();
