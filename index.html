@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="AtoZ POS" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%230f2b62'/%3E%3Ctext x='64' y='74' font-family='sans-serif' font-weight='800' font-size='44' fill='%23ffffff' text-anchor='middle'%3EAtoZ%3C/text%3E%3Ctext x='64' y='100' font-family='sans-serif' font-weight='700' font-size='18' fill='%23f59e0b' text-anchor='middle'%3EPOS%3C/text%3E%3C/svg%3E" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Gujarati:wght@500;600;700&display=swap');
 
@@ -463,7 +463,7 @@
     .inv-addr { font-size: 12px; color: #475569; margin-top: 2px; }
 
     .inv-qr-area { text-align: center; font-size: 10px; color: var(--muted); flex-shrink: 0; }
-    .inv-qr-area img { width: 100px; height: 100px; border: 1px solid #cbd5e1; border-radius: 4px; object-fit: contain; }
+    .inv-qr-area img { width: 108px; height: 108px; border: 1px solid #cbd5e1; border-radius: 4px; object-fit: contain; background: #fff; }
 
     .inv-doc hr { border: none; border-top: 1.5px solid #0f2b62; margin: 12px 0; }
     .inv-title { text-align: center; font-size: 15px; font-weight: 800; letter-spacing: 0.1em; margin: 10px 0 16px; color: #0f2b62; }
@@ -653,7 +653,7 @@
 
         <div id="upi-qr-panel" class="upi-box hidden">
           <div id="pos-upi-text" style="font-size:0.88rem;font-weight:800;color:var(--navy);margin-bottom:6px;">UPI: zakir.t921@oksbi</div>
-          <img id="pos-upi-img" src="" alt="UPI QR" style="max-width: 195px; width: 100%; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; padding: 6px;" />
+          <img id="pos-upi-img" src="" alt="UPI QR" style="max-width: 210px; width: 100%; display: block; margin: 0 auto; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff;" />
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
@@ -690,7 +690,6 @@
           </div>
         </div>
 
-        <!-- Month, Date & Name Search Filter Bar -->
         <div class="filter-bar">
           <div class="field">
             <label for="search-inv">Search Customer Name / INV</label>
@@ -776,13 +775,14 @@
     <section id="panel-qr" class="card hidden">
       <div class="sec-title">
         <span>Dynamic &amp; Static QR Code Generator + Record Log</span>
-        <span style="font-size:0.74rem;color:var(--green);">Scannable QR for WhatsApp, UPI &amp; Custom Links</span>
+        <span style="font-size:0.74rem;color:var(--green);">High-Contrast Black/White Scannable QR (Google Lens, Camera &amp; UPI Ready)</span>
       </div>
 
       <div class="row2" style="align-items: start; margin-bottom: 18px;">
         <div style="text-align: center; padding: 16px; background: var(--subtle); border: 1px solid var(--border-light); border-radius: 14px;">
-          <div style="font-size:0.78rem;font-weight:800;color:var(--navy);margin-bottom:8px;" id="qr-preview-badge">DYNAMIC WHATSAPP QR</div>
-          <img id="cust-wa-qr-img" src="" alt="Scannable QR Code" style="max-width: 230px; width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #fff; padding: 8px;" />
+          <div style="font-size:0.78rem;font-weight:800;color:var(--navy);margin-bottom:8px;" id="qr-preview-badge">DYNAMIC • WHATSAPP FILE SEND</div>
+          <img id="cust-wa-qr-img" src="" alt="Scannable QR Code" style="max-width: 240px; width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #fff;" />
+          <div id="qr-encoded-url" style="font-size:0.68rem;color:var(--muted);margin-top:6px;word-break:break-all;"></div>
           <div style="margin-top: 10px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
             <button id="btn-dl-cust-qr" type="button" class="btn btn-primary btn-sm">⬇ Download QR PNG</button>
             <a id="btn-test-cust-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm">🔗 Test Link</a>
@@ -1026,29 +1026,44 @@
 
   <script>
     /* ========================================================================
-       0. REAL SCANNABLE QR CODE DATA URL GENERATOR (qrcode.js + Offline Matrix)
+       0. HIGH-CONTRAST SCANNABLE QR CODE GENERATOR (qrcode-generator + Quiet Zone)
        ======================================================================== */
-    function makeScannableQRDataURL(text, darkColor) {
+    function makeScannableQRDataURL(text) {
       const payload = String(text || 'https://wa.me/919723930541');
-      if (typeof window.QRCode === 'function') {
+      if (typeof window.qrcode === 'function') {
         try {
-          const holder = document.createElement('div');
-          new window.QRCode(holder, {
-            text: payload,
-            width: 260,
-            height: 260,
-            colorDark: darkColor || '#0f2b62',
-            colorLight: '#ffffff',
-            correctLevel: window.QRCode.CorrectLevel.M
-          });
-          const canvas = holder.querySelector('canvas');
-          if (canvas) return canvas.toDataURL('image/png');
-          const img = holder.querySelector('img');
-          if (img && img.src) return img.src;
+          const qr = window.qrcode(0, 'M');
+          qr.addData(payload, 'Byte');
+          qr.make();
+          const count = qr.getModuleCount();
+          const quiet = 4; // 4-module pure white quiet zone required by ISO/IEC 18004
+          const totalModules = count + quiet * 2;
+          const scale = Math.max(6, Math.floor(320 / totalModules));
+          const size = totalModules * scale;
+
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = false;
+
+          // Pure white background
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, size, size);
+
+          // High-contrast jet-black modules (#000000) for 100% scanner compatibility
+          ctx.fillStyle = '#000000';
+          for (let r = 0; r < count; r++) {
+            for (let c = 0; c < count; c++) {
+              if (qr.isDark(r, c)) {
+                ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+              }
+            }
+          }
+          return canvas.toDataURL('image/png');
         } catch (_) {}
       }
-      // Fallback API QR if offline and library cached not yet loaded
-      return 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&data=' + encodeURIComponent(payload);
+      return 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=16&ecc=M&data=' + encodeURIComponent(payload);
     }
 
     /* ========================================================================
@@ -1285,12 +1300,12 @@
         }
       }
 
-      /* ================= PROFILE & QR ================= */
+      /* ================= PROFILE & HIGH-CONTRAST QR ================= */
       function getEffectiveUpiQr(amount) {
         if (state.shopInfo.upiQrBase64) return state.shopInfo.upiQrBase64;
         const upi = state.shopInfo.upi || 'zakir.t921@oksbi';
         const url = 'upi://pay?pa=' + encodeURIComponent(upi) + '&pn=' + encodeURIComponent(state.shopInfo.name) + (amount > 0 ? '&am=' + Number(amount).toFixed(2) : '') + '&cu=INR';
-        return makeScannableQRDataURL(url, '#0f2b62');
+        return makeScannableQRDataURL(url);
       }
 
       function buildQrTargetUrl() {
@@ -1314,7 +1329,8 @@
         const mode = state.qrCfg.mode || 'Dynamic';
         const purpose = state.qrCfg.purpose || 'WhatsApp File Send';
         document.getElementById('qr-preview-badge').textContent = (mode + ' • ' + purpose).toUpperCase();
-        document.getElementById('cust-wa-qr-img').src = makeScannableQRDataURL(qrUrl, mode === 'Static' ? '#0f2b62' : '#059669');
+        document.getElementById('cust-wa-qr-img').src = makeScannableQRDataURL(qrUrl);
+        document.getElementById('qr-encoded-url').textContent = qrUrl;
         document.getElementById('btn-test-cust-wa').href = qrUrl;
       }
 
@@ -2229,6 +2245,23 @@
         document.getElementById('qr-filter-month').value = '';
         document.getElementById('qr-filter-date').value = '';
         renderQrRecords();
+      });
+
+      ['qr-mode-type', 'qr-purpose-type', 'qr-wa-phone', 'qr-wa-greeting'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => {
+          state.qrCfg.mode = document.getElementById('qr-mode-type').value;
+          state.qrCfg.purpose = document.getElementById('qr-purpose-type').value;
+          state.qrCfg.phone = document.getElementById('qr-wa-phone').value.trim();
+          state.qrCfg.greeting = document.getElementById('qr-wa-greeting').value.trim();
+          renderCustomerWaQR();
+        });
+        document.getElementById(id).addEventListener('change', () => {
+          state.qrCfg.mode = document.getElementById('qr-mode-type').value;
+          state.qrCfg.purpose = document.getElementById('qr-purpose-type').value;
+          state.qrCfg.phone = document.getElementById('qr-wa-phone').value.trim();
+          state.qrCfg.greeting = document.getElementById('qr-wa-greeting').value.trim();
+          renderCustomerWaQR();
+        });
       });
 
       document.getElementById('btn-update-cust-qr').addEventListener('click', () => {
